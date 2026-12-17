@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GLICO Staff Portal</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#113184">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="GLICO">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--txt:#1a2238;--ink:#113184;--acc:#e71030;--paper:#f3f5fa;--card:#fff;--red:#c8102a;--ok:#1f8a4c;--mut:#5d6580;--ln:#d9dfec}
+@media(prefers-color-scheme:dark){:root{--paper:#0a1226;--card:#121d3a;--ln:#2a3a66;--mut:#9aa8cc;--ink:#dbe4fb;--txt:#e9eefa}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--paper)}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font:15px/1.5 Sora,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;background:var(--paper);color:var(--txt);padding:0 0 env(safe-area-inset-bottom)}
+header{background:#113184;color:#fff;padding:calc(14px + env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 14px max(18px,env(safe-area-inset-left));gap:10px;display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid var(--acc)}
+.hr{display:flex;align-items:center;gap:10px}.logo{height:36px;width:auto;max-width:150px;border-radius:8px;background:#fff;padding:5px 8px;object-fit:contain}
+header b{font-size:14px;letter-spacing:.2px}header small{display:block;opacity:.7;font-weight:400;font-size:11px}
+header>div:first-child{min-width:0}main{max-width:560px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right)) 16px max(16px,env(safe-area-inset-left))}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:16px;margin-bottom:14px}
+h2{margin:0 0 10px;font-size:18px;color:var(--ink)}label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px}
+input,select,button{font:inherit;width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--ln);background:var(--card);color:inherit}
+input,select,textarea{background-color:#0c2566!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:1px solid #3f5aa8;color-scheme:dark;caret-color:#13aef0}
+input::placeholder{color:#b8c6ec!important;-webkit-text-fill-color:#b8c6ec}
+select option{background:#0c2566;color:#fff}
+input:-webkit-autofill{-webkit-box-shadow:0 0 0 40px #0c2566 inset!important;-webkit-text-fill-color:#fff!important}
+input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1)}
+button{cursor:pointer;border:0;background:#e71030;color:#fff;font-weight:600;margin-top:12px}button.alt{background:#13aef0;color:#0b1f5c;border:0}
+header button.alt{background:transparent;color:#fff;border:1px solid #ffffff88}
+button:disabled{opacity:.4;cursor:not-allowed}
+input,select,textarea{font-size:16px!important}
+input:not([type=checkbox]):not([type=date]):not([type=time]):not([type=file]),select,textarea,button{-webkit-appearance:none;appearance:none}
+button{touch-action:manipulation;min-height:44px;-webkit-user-select:none;user-select:none}
+select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='white' stroke-width='2'/></svg>");background-repeat:no-repeat;background-position:right 14px center;background-size:12px 8px;padding-right:36px}
+input[type=date],input[type=time]{display:block;min-height:46px;min-width:0;max-width:100%;line-height:1.2;text-align:left}
+input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left;min-height:1.3em}
+.row>div{min-width:0}
+body.iosgate #auth{display:none!important}#iosb{display:none}body.iosgate #iosb{display:block}
+#iosb ol{padding-left:20px;margin:8px 0}#iosb li{margin:4px 0}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc)}
+.clock{font-size:40px;font-weight:800;text-align:center;letter-spacing:-1px}.date{text-align:center;color:var(--mut);margin-bottom:12px}
+.ring{width:190px;height:190px;border-radius:50%;margin:8px auto 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:8px solid var(--ln);transition:border-color .3s;padding:14px}
+.ring.in{border-color:var(--ok)}.ring.out{border-color:var(--red)}.ring strong{font-size:22px}.ring span{font-size:12px;color:var(--mut)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row button{margin-top:0}
+.btn-in{background:var(--ok)}.btn-out{background:#8a5a00}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:7px 6px;border-bottom:1px solid var(--ln);text-align:left}th{color:var(--mut);font-weight:600}
+.tabs{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;-webkit-overflow-scrolling:touch}.tabs button{margin:0;width:auto;padding:8px 14px;background:#0c2566;color:#fff;border:1px solid #3f5aa8}.tabs button.on{background:#e71030;color:#fff;border-color:#e71030}
+.msg{padding:10px;border-radius:10px;margin-top:10px;font-size:13px;background:#fff3d6;color:#5a4300}.msg.bad{background:#fde3e0;color:#7a1b13}.msg.good{background:#dff3e6;color:#12532d}
+.hide{display:none}.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{margin:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:#0c2566;border:1px solid #3f5aa8;padding:14px}.tile span{font-weight:400;font-size:12px;opacity:.85}
+textarea{font:inherit;width:100%;padding:11px 12px;border-radius:10px;min-height:64px;resize:vertical}
+.fbtn{display:block;text-align:center;padding:11px 12px;border-radius:10px;background:#13aef0;color:#0b1f5c;font-weight:600;margin:0;cursor:pointer}
+img.fp{width:100%;max-height:240px;object-fit:cover;border-radius:10px;margin-top:10px}
+.chk{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--ln);color:var(--txt);font-size:14px;margin:0}.chk input{width:22px;height:22px;flex:none;padding:0;margin:0}
+input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;accent-color:#e71030;background:transparent!important}
+.mut{color:var(--mut);font-size:12px}details summary{cursor:pointer;padding:6px 0}
+.chips{display:flex;gap:6px;margin:10px 0 0;overflow-x:auto}.chips button{margin:0;width:auto;padding:6px 12px;background:#0c2566;color:#fff;border:1px solid #3f5aa8;font-size:13px}
+.modal{overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;position:fixed;top:0;left:0;right:0;bottom:0;padding-bottom:calc(16px + env(safe-area-inset-bottom))!important;background:rgba(0,0,0,.92);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:12px;color:#fff;text-align:center}.modal.hide{display:none}
+.modal .row{width:100%;max-width:360px}a.ph{text-decoration:none;font-size:16px;margin-left:4px}
+.pwf{position:relative}.pwf input{padding-right:48px}.pwf .eye{position:absolute;right:2px;top:0;bottom:0;width:44px;margin:0;padding:0;background:transparent!important;border:0;font-size:18px;line-height:1}
+</style></head><body>
+<header><div><b>GLICO</b><small>Attendance &amp; Field · v1.0</small></div><div class="hr"><button id="lo" class="alt hide" style="width:auto;margin:0;padding:6px 12px;color:#fff;border-color:#ffffff55">Log out</button><img class="logo" src="logo.png" alt="GLICO logo"></div></header>
+<div id="cam" class="modal hide" style="justify-content:flex-start;overflow:auto;padding-top:calc(16px + env(safe-area-inset-top,0px))"><div style="font-weight:600">Take a selfie to continue</div><div id="cmsg" class="hide" style="max-width:360px;font-size:14px"></div><label id="cfb" class="fbtn hide" style="max-width:360px;width:100%">Open phone camera<input id="cfile" type="file" accept="image/*" capture="user" hidden></label><video id="vid" autoplay playsinline webkit-playsinline muted style="width:100%;max-width:360px;max-height:52vh;object-fit:contain;border-radius:14px;background:#000;transform:scaleX(-1)"></video><button id="cf" class="alt hide" style="max-width:360px">Switch camera (front / back)</button><div class="row"><button id="cc" class="alt">Cancel</button><button id="cs">Capture</button></div></div>
+<div id="pv" class="modal hide"><div id="pvm"></div><img id="pvi" alt="Selfie" style="max-width:100%;max-height:65vh;border-radius:12px"><button id="pvc" style="max-width:360px">Close</button></div>
+<div id="rmod" class="modal hide" style="justify-content:flex-start;overflow:auto"><div id="rmb" style="width:100%;max-width:520px;text-align:left"></div><button id="rmc" style="max-width:360px">Close</button></div>
+<main>
+<section id="iosb" class="card"><h2>Install on your iPhone first</h2><p style="margin:0 0 6px">Your account is tied to the app you first log in with. On iPhone, Safari and the Home Screen app are separate, so install first and use only the Home Screen app.</p><ol><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button (square with an arrow).</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Close Safari and open <b>GLICO</b> from your Home Screen. Register or log in there.</li></ol><p class="mut" style="margin:8px 0 0"><a href="#" id="iosgo">Continue in Safari anyway</a> (not recommended: you may be locked out later and need an admin to reset your phone)</p></section>
+<!-- AUTH -->
+<section id="auth" class="card">
+ <h2 id="at">Log in</h2>
+ <div id="instw"><label>GLICO BRANCH</label><select id="ri"></select></div><div id="setf" class="hide"><label>Full name</label><input id="sn2"><label>Setup key</label><input id="sk" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off"></div><div id="regf" class="hide"><label>GLICO BRANCH code</label><input id="rj" autocapitalize="characters" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="Ask your GLICO BRANCH admin"><label>Full name</label><input id="rn"><label>Position</label><select id="rp"><option value="">Select position</option><option>Field Marketer</option><option>Supervisor</option><option>Super Supervisor</option></select></div>
+ <label>Username</label><input id="un" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" enterkeyhint="go">
+ <label>Password</label><div class="pwf"><input id="pw" type="password" autocomplete="current-password"><button type="button" class="eye" id="eye" aria-label="Show password">👁</button></div>
+ <button id="go">Log in</button><button id="sw" class="alt">Create an account</button><div id="am"></div><p class="mut" style="text-align:center;margin:10px 0 0"><a href="#" id="su">Platform owner setup</a></p>
+</section>
+<!-- APP -->
+<div id="app" class="hide">
+ <div class="tabs"><button data-t="home" class="on">Home</button><button data-t="me">Attendance</button><button data-t="fld">Field</button><button data-t="rec">Records</button><button data-t="live" class="rep hide">Live</button><button data-t="rep" class="rep hide">Reports</button><button data-t="adm" class="adm hide">Admin</button></div>
+ <section id="t-home"><div class="card"><h2 id="hi">Welcome</h2><div id="who" style="font-size:12px;color:var(--mut);margin:-4px 0 10px"></div><div class="tiles">
+  <button class="tile" data-go="me"><b>Attendance</b><span id="ts1">Sign in and out</span></button>
+  <button class="tile" data-go="fld"><b>Field record</b><span id="ts2">Record where you are</span></button>
+  <button class="tile" data-go="rec"><b>Records</b><span>Summary, search, selfies</span></button>
+  <button class="tile rep hide" data-go="live"><b>Live tracking</b><span>Where your staff are now</span></button>
+  <button class="tile rep hide" data-go="rep"><b>Reports</b><span>Sent to and from supervisors</span></button>
+  <button class="tile adm hide" data-go="adm"><b>Admin</b><span>Locations, staff, roles</span></button></div></div></section>
+ <section id="t-fld" class="hide">
+  <div class="card"><h2>Field record</h2>
+   <div style="color:var(--mut);font-size:12px">Where you are now</div><div id="fwhere" style="font-weight:600">Waiting for your location…</div>
+   <label>Note (optional)</label><textarea id="fnote" placeholder="Where you are and what you are doing"></textarea>
+   <div class="row" style="margin-top:10px"><button id="fcam" class="alt">Take photo</button><label class="fbtn">Upload image<input id="fup" type="file" accept="image/*" hidden></label></div>
+   <img id="fprev" class="fp" alt="Photo preview" hidden><div id="ferr"></div>
+   <button id="fsave" disabled>Save record</button><div id="fm"></div></div>
+  <div class="card"><h2>Live location</h2><p style="color:var(--mut);font-size:12px;margin:0 0 10px">Your supervisor can see where you are, live, while this is on. Keep the app open and the screen on: iPhone pauses apps when the screen locks. Tap Stop sharing to end it.</p><button id="lbtn" class="alt">Share my live location with my supervisor</button><div id="lst" style="margin-top:8px;font-size:13px"></div></div>
+  <div class="card hide" id="sendCard"><h2>Notify supervisor</h2><div class="row"><button id="wa">WhatsApp</button><button id="sms" class="alt">SMS</button><button id="mail" class="alt">Email</button><button id="share" class="alt">Share with photo</button></div>
+   <p style="color:var(--mut);font-size:12px">Your phone opens the app with the message ready. Press send there.</p></div>
+  <details class="card" id="setup" open><summary>Supervisor details</summary>
+   <label>Name</label><input id="sn" autocomplete="off"><label>Phone with country code, e.g. 233241234567</label><input id="sp" inputmode="tel"><label>Email</label><input id="se" type="email"><button id="ss">Save details</button></details>
+  <div class="card"><h2>My field records</h2><div class="tbl"><table id="flist"></table></div></div>
+ </section>
+ <section id="t-me" class="hide">
+  <div class="card"><div class="clock" id="clk"></div><div class="date" id="dt"></div>
+   <div class="ring" id="ring"><strong id="rs">Locating…</strong><span id="rd"></span></div>
+   <div class="row"><button id="bin" class="btn-in" disabled>Sign in</button><button id="bout" class="btn-out" disabled>Sign out</button></div>
+   <div id="mm"></div></div>
+  <div class="card"><h2>My attendance</h2><div class="tbl"><table id="today"></table></div><button id="more" class="alt">Show earlier days</button></div>
+ </section>
+ <section id="t-rec" class="hide"><div class="card"><h2>Records</h2>
+  <div class="row"><div><label>From</label><input type="date" id="rf"></div><div><label>To</label><input type="date" id="rt"></div></div>
+  <div class="chips"><button data-d="0">Today</button><button data-d="6">Last 7 days</button><button data-d="29">Last 30 days</button></div>
+  <label class="sa hide">GLICO BRANCH</label><select id="rinst" class="sa hide"></select><label>Search</label><input id="rq" type="search" placeholder="Staff name, position, place, Late, or a date like 2026-10-07"><div id="rc" style="color:var(--mut);font-size:12px;margin-top:6px"></div>
+  <div class="row" style="margin-top:4px"><div><label>View</label><select id="rv"><option value="sum">Daily summary</option><option value="all">All entries</option><option value="mv">Field movements</option></select></div><div><label>Late after</label><input type="time" id="late" value="08:00"></div></div>
+  <label class="chk adm hide"><input type="checkbox" id="wkd" checked><span>Absent view: skip Saturdays and Sundays</span></label>
+  <div class="row" style="margin-top:12px"><button id="rl">Show</button><button id="rx" class="alt" style="margin-top:0">Export CSV</button></div>
+  <button id="sendrep" class="alt hide">Send report to my Senior Supervisor</button>
+  <div class="tbl" style="margin-top:10px"><table id="rtab"></table></div>
+  <h2 style="margin-top:18px">Count per staff</h2><div class="tbl"><table id="ctab"></table></div></div></section>
+ <section id="t-live" class="hide"><div class="card"><h2>Live locations</h2><div id="livenote" style="color:var(--mut);font-size:12px;margin-bottom:8px">Staff who are sharing their location with you appear here and update by themselves.</div><div class="tbl"><table id="livetab"></table></div></div>
+  <div class="card hide" id="mapcard"><h2 id="maph">Map</h2><iframe id="mapf" title="Map" style="width:100%;height:300px;border:0;border-radius:10px" loading="lazy"></iframe><p><a id="mapg" href="#" target="_blank" rel="noopener">Open in Google Maps</a></p></div></section>
+ <section id="t-rep" class="hide"><div class="card"><h2 id="reph">Reports</h2><div class="tbl"><table id="reptab"></table></div></div></section>
+ <section id="t-adm" class="hide">
+  <div class="card sa hide"><h2>GLICO BRANCHES</h2><label>Manage GLICO BRANCH</label><select id="ainst"></select>
+   <label>New GLICO BRANCH name</label><input id="inn"><button id="inadd">Add GLICO BRANCH</button><div id="inmsg"></div><div class="tbl" style="margin-top:10px"><table id="intab"></table></div></div>
+  <div class="card sa hide"><h2>Move old data into a GLICO BRANCH</h2><p class="mut">Use this once for records made before GLICO BRANCHES existed. Everything without a GLICO BRANCH is assigned to the one you choose.</p><select id="mgi"></select><button id="mgo" class="alt">Migrate old data</button><div id="mgm"></div></div>
+  <div class="card sa hide"><h2>Clear records</h2><p class="mut">Permanently deletes records in a date range. This cannot be undone. Staff accounts are not touched.</p>
+   <label>GLICO BRANCH</label><select id="cli"></select>
+   <div class="row"><div><label>From</label><input type="date" id="clf"></div><div><label>To</label><input type="date" id="clt"></div></div>
+   <label class="chk"><input type="checkbox" class="clc" value="attendance"><span>Attendance (with its selfies)</span></label>
+   <label class="chk"><input type="checkbox" class="clc" value="movements"><span>Field records (with their photos)</span></label>
+   <label class="chk"><input type="checkbox" class="clc" value="reports"><span>Reports</span></label>
+   <button id="clgo" style="background:#c8102a">Clear selected records</button><div id="clm"></div></div>
+  <div class="card adm hide"><h2>Backup</h2><p class="mut">Download a copy of the data as a file you can keep safe. Selfies make the file much bigger.</p>
+   <div class="sa hide"><label>GLICO BRANCH</label><select id="bki"></select></div>
+   <label class="chk"><input type="checkbox" id="bkp" checked><span>Include selfies and photos</span></label>
+   <button id="bkd">Download backup</button>
+   <div style="margin-top:14px"><label>Restore from a backup file</label><input type="file" id="bku" accept=".json,application/json"><button id="bkr" class="alt">Restore from backup</button></div><div id="bkm"></div></div>
+  <div class="card adm hide"><h2>GLICO BRANCH code</h2><p class="mut">Give this code to staff so they can create accounts under this GLICO BRANCH.</p><div id="jc" style="font-size:22px;font-weight:800;letter-spacing:3px"></div><button id="jcn" class="alt">Generate a new code</button></div>
+  <div class="card"><h2>Allowed locations</h2>
+   <label>Name</label><input id="ln"><div class="row"><div><label>Latitude</label><input id="la" inputmode="decimal"></div><div><label>Longitude</label><input id="lg" inputmode="decimal"></div></div>
+   <label>Radius (metres)</label><input id="lr" type="number" value="100">
+   <div class="row" style="margin-top:12px"><button id="lu" class="alt" style="margin-top:0">Use my position</button><button id="ls" style="margin-top:0">Save location</button></div>
+   <div class="tbl" style="margin-top:10px"><table id="ltab"></table></div></div>
+  <div class="card"><h2>Team: staff under a supervisor</h2><p class="mut">Choose a supervisor, tick their staff, then save. Ticking a staff member who is with another supervisor moves them.</p>
+  <select id="tsup"></select><input id="tq" type="search" placeholder="Search staff by name or position" style="margin-top:8px">
+  <div class="row" style="margin:8px 0"><button id="tall" class="alt" style="margin:0">Tick all unassigned</button><button id="tclr" class="alt" style="margin:0">Untick all</button></div>
+  <div id="tlist"></div><button id="tsave">Save this team</button><div id="tmsg"></div></div>
+ <div class="card"><h2>Move a whole team</h2><p class="mut">Use this when a supervisor leaves or changes role. All their staff move to the new supervisor.</p>
+  <label>From supervisor</label><select id="mvA"></select><label>To supervisor</label><select id="mvB"></select><button id="mvgo" class="alt">Move all their staff</button><div id="mvmsg"></div></div>
+ <div class="card"><h2>Supervisors under a Senior Supervisor</h2><p class="mut">Choose a Senior Supervisor and tick the supervisors who report to them. Their staff follow automatically.</p>
+  <select id="tsuper"></select><div id="tslist" style="margin-top:8px"></div><button id="tssave">Save</button><div id="tsmsg"></div></div>
+ <div class="card"><h2>Structure</h2><div id="tree"></div></div>
+ <div class="card"><h2>Staff</h2><div class="tbl"><table id="stab"></table></div></div>
+ </section>
+</div>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+firebase.initializeApp({apiKey:"AIzaSyBQFKmLAEMPBrIshnN1ni0dxjJ9JMUNoTM",authDomain:"glico-7bb9f.firebaseapp.com",projectId:"glico-7bb9f",storageBucket:"glico-7bb9f.firebasestorage.app",messagingSenderId:"657851946022",appId:"1:657851946022:web:11c5a22cf837a47d4a42e7"});
+const auth=firebase.auth(),db=firebase.firestore();try{db.settings({experimentalAutoDetectLongPolling:true,merge:true})}catch(e){}
+try{db.enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){}
+const TS=firebase.firestore.FieldValue.serverTimestamp;
+const $=i=>document.getElementById(i),MAXACC=60;
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const STANDALONE=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+try{if(IOS&&!STANDALONE&&!sessionStorage.getItem('iosok'))document.body.classList.add('iosgate');$('iosgo').onclick=e=>{e.preventDefault();try{sessionStorage.setItem('iosok','1')}catch(x){}document.body.classList.remove('iosgate')}}catch(e){}
+/* Save a file: iPhone share sheet (Save to Files), otherwise a normal download */
+async function saveFile(name,type,text){
+ const mk=t=>new File([text],name,{type:t});let f=mk(type);
+ try{if(navigator.canShare&&navigator.share){if(!navigator.canShare({files:[f]}))f=mk('text/plain');if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return 'shared'}}}catch(e){if(e&&e.name==='AbortError')return 'cancel'}
+ const a=document.createElement('a');a.href=URL.createObjectURL(mk(type));a.download=name;a.style.display='none';document.body.appendChild(a);a.click();
+ setTimeout(()=>{try{URL.revokeObjectURL(a.href);a.remove()}catch(e){}},60000);return 'downloaded'}
+
+const DEV=(()=>{try{let d=localStorage.getItem('atds_dev');if(!d){d=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));localStorage.setItem('atds_dev',d)}return d}catch(e){return 'nodev-'+Math.random().toString(36).slice(2)}})();
+let me=null,locs=[],pos=null,near=null,reg=false,geoOk=false,st={in:false,out:false};
+const legacyMail=async u=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(u.trim().toLowerCase()));return [...new Uint8Array(b)].slice(0,16).map(x=>x.toString(16).padStart(2,'0')).join('')+'@atds.local'};
+const mail=async(u,i)=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode((i||'')+':'+u.trim().toLowerCase()));return [...new Uint8Array(b)].slice(0,16).map(x=>x.toString(16).padStart(2,'0')).join('')+'@atds.local'};
+const pass=p=>p+'#atds-2026'; // Firebase needs 6+ chars; this lets people use any password length
+const say=(el,t,c)=>$(el).innerHTML=t?`<div class="msg ${c||''}">${t}</div>`:'';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let off=0;const now=()=>new Date(Date.now()+off);
+async function syncTime(){try{const a=Date.now(),r=await fetch(location.pathname,{method:'HEAD',cache:'no-store'}),d=r.headers.get('date'),b=Date.now();if(d)off=new Date(d).getTime()+(b-a)/2-b}catch(e){}}
+syncTime();setInterval(syncTime,300000);
+const acc=d=>{const [h,m]=d.toLocaleTimeString('en-GB',{timeZone:'Africa/Accra',hour12:false,hour:'2-digit',minute:'2-digit'}).split(':').map(Number);return h*60+m};
+const tms=t=>t&&t.at?t.at.toDate().toLocaleTimeString('en-GB',{timeZone:'Africa/Accra',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}):'…';
+const fmt=t=>t?t.toDate().toLocaleString('en-GB',{timeZone:'Africa/Accra',second:'2-digit',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true}):'…';
+const day=d=>d.toISOString().slice(0,10);
+
+/* ---------- auth ---------- */
+let mode='login',regBusy=false,allInsts=[];
+const isSA=()=>!!me&&me.role==='superadmin',adm=()=>!!me&&['admin','superadmin'].includes(me.role),mi=()=>isSA()?($('ainst').value||null):me.instId,scope=c=>isSA()?c:c.where('instId','==',me.instId);
+async function loadInsts(){let L=[],sv='';try{L=(await db.collection('instPublic').where('active','==',true).get()).docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>x.name.localeCompare(y.name))}catch(e){}
+ try{sv=localStorage.getItem('atds_inst')||''}catch(e){}const k=$('ri').value||sv;
+ $('ri').innerHTML='<option value="">Select GLICO BRANCH</option>'+L.map(i=>`<option value="${i.id}">${esc(i.name)}</option>`).join('')+(mode==='login'?'<option value="@platform">Platform owner (no GLICO BRANCH)</option>':'');
+ if([...$('ri').options].some(o=>o.value===k))$('ri').value=k}
+function setMode(m){mode=m;const r=m==='reg',p=m==='setup';$('regf').classList.toggle('hide',!r);$('setf').classList.toggle('hide',!p);$('instw').classList.toggle('hide',p);
+ $('at').textContent=r?'Create account':p?'Platform owner setup':'Log in';$('go').textContent=r?'Create account':p?'Claim platform':'Log in';$('sw').textContent=r?'I have an account':'Create an account';
+ $('pw').autocomplete=m==='login'?'current-password':'new-password';say('am','');loadInsts()}
+$('sw').onclick=()=>setMode(mode==='login'?'reg':'login');$('su').onclick=e=>{e.preventDefault();setMode('setup')};setMode('login');
+$('eye').onclick=()=>{const p=$('pw'),sh=p.type==='password';p.type=sh?'text':'password';$('eye').textContent=sh?'🙈':'👁';$('eye').setAttribute('aria-label',sh?'Hide password':'Show password')};
+$('go').onclick=async()=>{
+ const u=$('un').value,p=$('pw').value,iv=mode==='setup'?'@platform':$('ri').value;
+ if(!iv)return say('am','Select your GLICO BRANCH.','bad');
+ if(!u.trim()||!p)return say('am','Enter a username and a password.','bad');
+ if(mode==='reg'&&(!$('rn').value.trim()||!$('rp').value||!$('rj').value.trim()))return say('am','Enter the GLICO BRANCH code, your full name and select a position.','bad');
+ if(mode==='setup'&&(!$('sn2').value.trim()||!$('sk').value))return say('am','Enter your name and the setup key.','bad');
+ const em=await mail(u,iv),pp=pass(p);try{localStorage.setItem('atds_inst',iv)}catch(e){}
+ if(mode==='login'){try{await auth.signInWithEmailAndPassword(em,pp)}catch(e){let ok=false;if(iv!=='@platform'){try{await auth.signInWithEmailAndPassword(await legacyMail(u),pp);ok=true}catch(x){}}if(!ok)say('am','Could not log in. Check your GLICO BRANCH, username and password.','bad')}return}
+ regBusy=true;let c;
+ try{c=await auth.createUserWithEmailAndPassword(em,pp)}catch(e){regBusy=false;return say('am',e.code==='auth/email-already-in-use'?'That username is taken in this GLICO BRANCH.':'Could not create the account. '+(e.code||''),'bad')}
+ try{const ud=db.collection('users').doc(c.user.uid),un=u.trim().toLowerCase();
+  if(mode==='setup'){const b=db.batch();b.set(db.collection('meta').doc('platform'),{superUid:c.user.uid,setupKey:$('sk').value});b.set(ud,{name:$('sn2').value.trim(),position:'SUPER ADMIN',username:un,role:'superadmin',active:true,deviceId:DEV,created:TS()});await b.commit()}
+  else await ud.set({name:$('rn').value.trim(),position:$('rp').value.trim(),username:un,role:'staff',instId:iv,joinCode:$('rj').value.trim().toUpperCase(),locations:[],active:true,deviceId:DEV,created:TS()})}
+ catch(e){try{await c.user.delete()}catch(x){}regBusy=false;return say('am',mode==='setup'?'Setup was refused. Check the setup key, or the platform may already be claimed.':'The GLICO BRANCH code is wrong for this GLICO BRANCH, or the GLICO BRANCH is not active.','bad')}
+ regBusy=false;boot(c.user)};
+$('lo').onclick=async()=>{if(shareOn)await stopShare();stopLive();auth.signOut()};
+auth.onAuthStateChanged(u=>{if(regBusy)return;boot(u)});
+async function boot(u){
+ if(!u){me=null;$('auth').classList.remove('hide');$('app').classList.add('hide');$('lo').classList.add('hide');return}
+ let s;for(let i=0;i<8;i++){s=await db.collection('users').doc(u.uid).get();if(s.exists)break;await new Promise(r=>setTimeout(r,500))}
+ if(!s.exists){await auth.signOut();say('am','This account has been removed or was never set up. Ask your admin.','bad');return}
+ me={uid:u.uid,...s.data()};if(me.instId){try{const i=await db.collection('instPublic').doc(me.instId).get();me.instName=i.exists?i.data().name:''}catch(e){}}
+ if(s.exists&&!me.instId&&me.role!=='superadmin'){await auth.signOut();say('am','Your account has not been assigned to a GLICO BRANCH yet. Ask the platform owner to run the data migration.','bad');return}
+ if(me.deviceId&&me.deviceId!==DEV){await auth.signOut();say('am','This account is registered to another phone. Ask an admin to reset your phone, then log in again.','bad');return}
+ if(!me.deviceId){try{await db.collection('users').doc(u.uid).update({deviceId:DEV});me.deviceId=DEV}catch(e){}}
+ $('auth').classList.add('hide');$('app').classList.remove('hide');$('lo').classList.remove('hide');
+ document.querySelectorAll('.adm').forEach(e=>e.classList.toggle('hide',!adm()));document.querySelectorAll('.sa').forEach(e=>e.classList.toggle('hide',!isSA()));['me','fld'].forEach(t=>document.querySelectorAll('[data-t="'+t+'"],[data-go="'+t+'"]').forEach(e=>e.classList.toggle('hide',isSA())));
+ document.querySelectorAll('.rep').forEach(e=>e.classList.toggle('hide',!['supervisor','super','admin','superadmin'].includes(me.role)));$('sendrep').classList.toggle('hide',me.role!=='supervisor');
+ const canExp=['admin','supervisor','super','superadmin'].includes(me.role);$('rx').classList.toggle('hide',!canExp);$('rl').parentElement.style.gridTemplateColumns=canExp?'1fr 1fr':'1fr';
+ if(adm()&&![...$('rv').options].some(o=>o.value==='abs'))$('rv').add(new Option('Absent staff','abs'));await loadLocs();if(!isSA())watch();today();fcount();$('hi').textContent='Welcome, '+(me.name||'');$('who').textContent=(me.instName?me.instName+' · ':'')+(s.exists?'Role: '+({staff:'Staff',supervisor:'Supervisor',super:'Senior supervisor',admin:'Admin',superadmin:'Super admin'}[me.role]||'none')+' · Phone: '+(me.deviceId?'registered':'not registered')+' · Locations: '+((me.locations||[]).length||'any'):'PROFILE NOT FOUND: register again or ask the admin')+' · v1.0';
+}
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+ ['home','me','fld','rec','live','rep','adm'].forEach(t=>$('t-'+t).classList.toggle('hide',t!==b.dataset.t));
+ if(b.dataset.t==='adm')admin();if(b.dataset.t==='rep')loadReports();if(b.dataset.t==='live')startLive();else stopLive();if(b.dataset.t==='rec'&&!$('rtab').dataset.ran)$('rl').onclick()});
+
+/* ---------- clock ---------- */
+setInterval(()=>{const n=now();$('clk').textContent=n.toLocaleTimeString('en-GB',{timeZone:'Africa/Accra',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});$('dt').textContent=n.toLocaleDateString('en-GB',{timeZone:'Africa/Accra',weekday:'long',day:'numeric',month:'long',year:'numeric'})},500);
+
+/* ---------- geofence ---------- */
+const dist=(a,b,c,d)=>{const R=6371000,r=x=>x*Math.PI/180,h=Math.sin(r(c-a)/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(r(d-b)/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+async function loadLocs(i){i=i||me.instId;if(!i){locs=[];return}const s=await db.collection('locations').where('active','==',true).where('instId','==',i).get();locs=s.docs.map(d=>({id:d.id,...d.data()}))}
+function allowed(){const a=locs.filter(l=>(me.locations||[]).includes(l.id));return a.length?a:locs} // none assigned = any active location
+let wid=null,wretry=0;
+function watch(){
+ if(!navigator.geolocation)return say('mm','This device cannot share its location.','bad');
+ if(wid!==null){try{navigator.geolocation.clearWatch(wid)}catch(e){}wid=null}
+ wid=navigator.geolocation.watchPosition(p=>{wretry=0;pos=p.coords;check();fshow();pushLive()},e=>{pos=null;near=null;
+  if(e&&e.code===1){ui('out','Location off','Allow location access for this app.');say('mm',IOS?'Location is blocked. On your iPhone open <b>Settings → Privacy &amp; Security → Location Services</b>, make sure it is On, then choose <b>Safari Websites</b> (or <b>GLICO</b> if installed) and set <b>While Using the App</b> with <b>Precise Location</b> on. Then reopen this app.':'Location is blocked. Allow location access for this site in your browser settings, then reload.','bad')}
+  else{ui('out','Finding location','Waiting for GPS. Move near a window or outside.');if(wretry++<60)setTimeout(watch,3000)}},{enableHighAccuracy:true,maximumAge:5000,timeout:30000})}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&typeof me!=='undefined'&&me&&!(typeof isSA==='function'&&isSA())&&wid!==null)watch()});
+function check(){
+ const al=allowed();if(!al.length)return ui('out','No work location','An admin has not added a work location yet.');
+ if(pos.accuracy>MAXACC)return ui('out','Weak GPS',`Accuracy ±${Math.round(pos.accuracy)} m. Move to open sky.`);
+ const r=al.map(l=>({l,d:dist(pos.latitude,pos.longitude,l.lat,l.lng)})).sort((a,b)=>a.d-b.d)[0];
+ near=r.d<=r.l.radius?r.l:null;
+ near?ui('in',r.l.name,`${Math.round(r.d)} m from centre`,true):ui('out','Outside',`${Math.round(r.d)} m from ${r.l.name} (limit ${r.l.radius} m)`)}
+function ui(c,a,b,ok){$('ring').className='ring '+c;$('rs').textContent=a;$('rd').textContent=b;geoOk=!!ok;setBtns()}
+function setBtns(){$('bin').disabled=!(geoOk&&!st.in);$('bout').disabled=!(geoOk&&st.in&&!st.out)}
+const why=e=>e&&e.code==='permission-denied'?'The database rules refused it. Ask the admin to publish the latest rules.':e&&e.code==='unavailable'?'There is no connection.':'Error: '+((e&&(e.code||e.message))||'unknown');
+const SF={timeZone:'Africa/Accra',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true};
+function selfie(lab,fc,W0){fc=fc||'user';return new Promise(async(res,rej)=>{
+ const m=$('cam'),v=$('vid'),fb=$('cfb'),fi=$('cfile'),cm=$('cmsg');let stream;
+ const stop=()=>{try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}};
+ const done=(f,x)=>{stop();v.srcObject=null;m.classList.add('hide');f(x)};
+ const snap=(src,sw,sh)=>{const W=W0||280,H=Math.round(W*sh/sw),B=Math.round(W*30/280),c=document.createElement('canvas');c.width=W;c.height=H+B;const x=c.getContext('2d');x.drawImage(src,0,0,W,H);x.fillStyle='#000';x.fillRect(0,H,W,B);x.fillStyle='#fff';x.font=Math.round(W*10/280)+'px sans-serif';const l=lab();x.fillText(l[0],4,H+Math.round(B*.42));x.fillText(l[1],4,H+Math.round(B*.88));return c.toDataURL('image/jpeg',.6)};
+ const start=async()=>{stop();if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('nocam');stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:fc,width:{ideal:W0?1280:640},height:{ideal:W0?720:480}},audio:false});v.muted=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.srcObject=stream;v.style.transform=fc==='user'?'scaleX(-1)':'none';try{await v.play()}catch(e){}};
+ /* live view mode */
+ v.classList.remove('hide');$('cs').classList.remove('hide');fb.classList.add('hide');cm.classList.add('hide');
+ /* fallback: phone's own camera app (needs no live camera permission) */
+ const nat=why=>{stop();v.classList.add('hide');$('cs').classList.add('hide');$('cf').classList.add('hide');fi.setAttribute('capture',fc==='user'?'user':'environment');cm.textContent=why;cm.classList.remove('hide');fb.classList.remove('hide');m.classList.remove('hide')};
+ fi.onchange=()=>{const f=fi.files[0];fi.value='';if(!f)return;const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{let d;try{d=snap(im,im.naturalWidth,im.naturalHeight)}catch(e){cm.textContent='Could not use that photo. Try again.';URL.revokeObjectURL(u);return}URL.revokeObjectURL(u);done(res,d)};im.onerror=()=>{URL.revokeObjectURL(u);cm.textContent='Could not read that photo. Try again.'};im.src=u};
+ try{await start();m.classList.remove('hide');$('cf').classList.toggle('hide',!W0)}catch(e){nat('The live camera could not start. Tap the button below to take the photo with your phone camera.')}
+ $('cf').onclick=async()=>{const was=fc;fc=fc==='user'?'environment':'user';try{await start()}catch(e){fc=was;try{await start()}catch(x){}}};
+ $('cc').onclick=()=>done(rej,new Error('cancel'));
+ $('cs').onclick=()=>{if(!v.videoWidth)return;let d;try{d=snap(v,v.videoWidth,v.videoHeight)}catch(e){return}done(res,d)}})}
+async function mark(type){
+ if(!near||!pos)return;
+ $('bin').disabled=$('bout').disabled=true;
+ let photo;
+ try{photo=await selfie(()=>[now().toLocaleString('en-GB',SF),me.name+' | '+type.toUpperCase()+' | '+near.name])}
+ catch(e){setBtns();return say('mm',e.message==='cancel'?'Selfie cancelled. Nothing was saved.':'The camera is needed for the selfie. Allow camera access for this app and try again.','bad')}
+ const t=now(),id=me.uid+'_'+day(t)+'_'+type,pid=id+'_'+Date.now();let step='selfie photo';
+ try{await db.collection('photos').doc(pid).set({uid:me.uid,data:photo,instId:me.instId||null,supervisorId:me.supervisorId||null,superId:me.superId||null,created:TS()});
+  step='attendance record';
+  await db.collection('attendance').doc(id).set({uid:me.uid,name:me.name,position:me.position,type,locationId:near.id,locationName:near.name,lat:pos.latitude,lng:pos.longitude,accuracy:Math.round(pos.accuracy),date:day(t),y:t.getUTCFullYear(),m:t.getUTCMonth()+1,d:t.getUTCDate(),deviceId:DEV,photoId:pid,instId:me.instId||null,supervisorId:me.supervisorId||null,superId:me.superId||null,at:TS()});
+  st[type]=true;saveSt();setBtns();today()}catch(e){say('mm','Could not save the '+step+'. '+why(e)+(e&&e.code==='permission-denied'?' (If you already signed '+type+' today, this is expected.)':''),'bad');today()}}
+$('bin').onclick=()=>mark('in');$('bout').onclick=()=>mark('out');
+
+/* ---------- records ---------- */
+async function q(from,to,mine,col){
+ const c=db.collection(col||'attendance');let docs=[];
+ if(adm()&&!mine)docs=(isSA()?await c.where('date','>=',from).where('date','<=',to).get():await scope(c).get()).docs;
+ else{const qs=[c.where('uid','==',me.uid)];
+  if(!mine&&me.role==='supervisor')qs.push(c.where('supervisorId','==',me.uid));
+  if(!mine&&me.role==='super')qs.push(c.where('supervisorId','==',me.uid),c.where('superId','==',me.uid));
+  const seen={};(await Promise.all(qs.map(x=>x.get()))).forEach(r=>r.docs.forEach(d=>{seen[d.id]=d}));docs=Object.values(seen)}
+ return docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.date>=from&&x.date<=to).sort((a,b)=>(b.at?.seconds||0)-(a.at?.seconds||0))}
+let histDays=30;
+const qm=(f,t,m)=>q(f,t,m,'movements');
+const saveSt=()=>{try{localStorage.setItem('atds_st',JSON.stringify({u:me.uid,d:day(now()),in:st.in,out:st.out}))}catch(e){}};
+async function today(){const d=day(now()),from=day(new Date(now()-histDays*864e5));let all=[],ok=true,why1='';
+ try{all=await q(from,d,true)}catch(e){ok=false;why1=why(e)}
+ const rows=all.filter(r=>r.date===d);
+ if(ok){st={in:rows.some(r=>r.type==='in'),out:rows.some(r=>r.type==='out')};saveSt()}
+ else{let l={};try{l=JSON.parse(localStorage.getItem('atds_st')||'{}')}catch(e){}st=(l.u===me.uid&&l.d===d)?{in:!!l.in,out:!!l.out}:{in:false,out:false}}
+ setBtns();
+ if(!ok){say('mm',st.out?'You have signed in and out today.':st.in?'You are signed in. Sign out when you leave.':'','good');$('today').innerHTML='<tr><td>Could not load your attendance history. '+esc(why1)+'</td></tr>';homeStat();return}
+ const ri=rows.find(r=>r.type==='in'),ro=rows.find(r=>r.type==='out');
+ if(st.out)say('mm','Signed in at '+tms(ri)+', signed out at '+tms(ro)+' (server time). Done for today.','good');else if(st.in)say('mm','Signed in at '+tms(ri)+' (server time). Sign out when you leave.','good');
+ const sm=summarise(all,'08:00');
+ $('today').innerHTML='<tr><th>Date</th><th>In</th><th>Out</th><th>Hours</th></tr>'+(sm.map(x=>`<tr><td>${esc(x.date)}</td><td>${tm(x.fi)}${ph(x.fi)}</td><td>${tm(x.lo)}${ph(x.lo)}</td><td>${hrs(x.mins)}</td></tr>`).join('')||'<tr><td colspan=4>No attendance records yet.</td></tr>');
+ homeStat();$('more').textContent='Show earlier days (now showing the last '+histDays+' days)'}
+$('more').onclick=()=>{histDays+=30;today()};
+let last=[],lastM=[],lastU=[],csvD={head:[],rows:[]};
+const ph=r=>r&&(r.photoId||r.id)?`<a href="#" class="ph" data-p="${r.photoId||r.id}" aria-label="View photo">📷</a>`:'';
+const sec=r=>r&&r.at?r.at.seconds:0;
+const tm=r=>r&&r.at?r.at.toDate().toLocaleTimeString('en-GB',{timeZone:'Africa/Accra',hour:'2-digit',minute:'2-digit',hour12:true}):'–';
+const hrs=m=>m==null?'–':Math.floor(m/60)+'h '+String(Math.round(m%60)).padStart(2,'0')+'m';
+try{$('late').value=localStorage.getItem('lateAfter')||'08:00'}catch(e){}
+$('late').onchange=()=>{try{localStorage.setItem('lateAfter',$('late').value)}catch(e){};render()};
+const t0=now();$('rt').value=day(t0);$('rf').value=day(new Date(t0-6*864e5));
+function summarise(rows,late){
+ const g={};rows.forEach(r=>{(g[r.uid+'|'+r.date]=g[r.uid+'|'+r.date]||[]).push(r)});
+ const [lh,lm]=(late||'08:00').split(':').map(Number);
+ return Object.values(g).map(a=>{a.sort((x,y)=>sec(x)-sec(y));
+  const ins=a.filter(x=>x.type==='in'),outs=a.filter(x=>x.type==='out'),fi=ins[0],lo=outs[outs.length-1];
+  const mins=fi&&lo&&sec(lo)>sec(fi)?(sec(lo)-sec(fi))/60:null;
+  let st='No sign-in';
+  if(fi&&fi.at){st=(acc(fi.at.toDate())>lh*60+lm?'Late':'On time')+(lo?'':' (still in)')}
+  return{uid:a[0].uid,date:a[0].date,name:a[0].name,position:a[0].position,fi,lo,mins,st,loc:(fi||a[0]).locationName}})
+ .sort((x,y)=>y.date.localeCompare(x.date)||String(x.name).localeCompare(String(y.name)))}
+function counts(r){const g={};r.forEach(x=>{const o=g[x.uid]=g[x.uid]||{uid:x.uid,name:x.name,position:x.position,d:0,l:0,m:0};if(x.fi)o.d++;if(x.st.startsWith('Late'))o.l++;o.m+=x.mins||0});return Object.values(g).sort((a,b)=>String(a.name).localeCompare(String(b.name)))}
+function renderAbs(){
+ const f=$('rf').value,t=$('rt').value||f,skip=$('wkd').checked,P={};
+ last.forEach(r=>{if(r.type==='in')(P[r.date]=P[r.date]||new Set()).add(r.uid)});
+ const w=($('rq').value||'').toLowerCase().split(/\s+/).filter(Boolean),R=lastU.filter(u=>u.active!==false&&w.every(k=>(u.name+' '+u.position).toLowerCase().includes(k)));
+ const rows=[],cnt={};let nd=0;
+ for(let d=new Date(f+'T00:00:00Z');day(d)<=t;d=new Date(d.getTime()+864e5)){const k=day(d),wd=d.getUTCDay();
+  if((skip&&(wd===0||wd===6))||!P[k])continue; // a day when nobody signed in is treated as a holiday or no-data day
+  nd++;R.forEach(u=>{if(P[k].has(u.uid)||(u.created&&u.created.toDate&&day(u.created.toDate())>k))return;rows.push({date:k,name:u.name,position:u.position});cnt[u.uid]=cnt[u.uid]||{name:u.name,position:u.position,n:0};cnt[u.uid].n++})}
+ rows.sort((a,b)=>b.date.localeCompare(a.date)||String(a.name).localeCompare(String(b.name)));
+ $('rc').textContent=rows.length+' absence(s) over '+nd+' working day(s) with sign-ins. Days when nobody signed in are skipped.'+(t>=day(now())?' Today is included, so some may still sign in.':'');
+ csvD={head:['Date','Name','Position'],rows:rows.map(x=>[x.date,x.name,x.position])};
+ $('rtab').innerHTML='<tr><th>Date</th><th>Absent staff</th></tr>'+(rows.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.name)}<br><small>${esc(x.position)}</small></td></tr>`).join('')||'<tr><td colspan=2>No absences in this period.</td></tr>');
+ $('ctab').innerHTML='<tr><th>Staff</th><th>Days absent</th></tr>'+Object.values(cnt).sort((a,b)=>b.n-a.n).map(o=>`<tr><td>${esc(o.name)}<br><small>${esc(o.position)}</small></td><td>${o.n}</td></tr>`).join('')}
+function render(){
+ if(!last.length&&!lastM.length&&!$('rtab').dataset.ran)return;
+ if($('rv').value==='abs')return renderAbs();
+ if($('rv').value==='mv'){
+  const w=($('rq').value||'').toLowerCase().split(/\s+/).filter(Boolean),m=lastM.filter(x=>{const h=[x.date,x.name,x.position,x.note].join(' ').toLowerCase();return w.every(k=>h.includes(k))}),by={};
+  $('rc').textContent=m.length+' field record(s) found';
+  m.forEach(x=>{(by[x.uid]=by[x.uid]||{name:x.name,position:x.position,n:0}).n++});
+  csvD={head:['Name','Position','Date','Time','Latitude','Longitude','Accuracy(m)','Note'],rows:m.map(x=>[x.name,x.position,x.date,fmt(x.at),x.lat,x.lng,x.accuracy,x.note])};
+  $('rtab').innerHTML='<tr><th>Staff</th><th>Time</th><th>Where</th><th>Note</th></tr>'+(m.map(x=>`<tr><td>${esc(x.name)}<br><small>${esc(x.position)}</small></td><td>${fmt(x.at)}${x.photoId?ph({id:x.photoId}):''}</td><td><a href="https://maps.google.com/?q=${x.lat},${x.lng}" target="_blank" rel="noopener">Map</a><br><small>±${x.accuracy} m</small></td><td>${esc(x.note)}</td></tr>`).join('')||'<tr><td colspan=4>No field records match.</td></tr>');
+  $('ctab').innerHTML='<tr><th>Staff</th><th>Field records</th></tr>'+Object.values(by).sort((a,b)=>b.n-a.n).map(o=>`<tr><td>${esc(o.name)}<br><small>${esc(o.position)}</small></td><td>${o.n}</td></tr>`).join('');
+  return}
+ const hit=x=>{const w=($('rq').value||'').toLowerCase().split(/\s+/).filter(Boolean),h=x.join(' ').toLowerCase();return w.every(k=>h.includes(k))};
+ const sm=summarise(last,$('late').value).filter(x=>hit([x.date,x.name,x.position,x.loc,x.st])),lf=last.filter(x=>hit([x.date,x.name,x.position,x.type,x.locationName])),cn=counts(sm);
+ $('rc').textContent=($('rv').value==='sum'?sm.length+' staff-day(s)':lf.length+' entr'+(lf.length===1?'y':'ies'))+' found';
+ $('ctab').innerHTML='<tr><th>Staff</th><th>Days present</th><th>Late</th><th>Hours</th></tr>'+(cn.map(o=>`<tr><td>${esc(o.name)}<br><small>${esc(o.position)}</small></td><td>${o.d}</td><td>${o.l}</td><td>${hrs(o.m)}</td></tr>`).join('')||'<tr><td colspan=4>No records match.</td></tr>');
+ const cnRows=[[],['Staff','Days present','Late','Hours'],...cn.map(o=>[o.name,o.d,o.l,hrs(o.m)])];
+ if($('rv').value==='sum'){
+  const r=sm;
+  csvD={head:['Date','Name','Position','Location','First in','Last out','Hours','Status'],rows:r.map(x=>[x.date,x.name,x.position,x.loc,tm(x.fi),tm(x.lo),hrs(x.mins),x.st]).concat(cnRows)};
+  $('rtab').innerHTML='<tr><th>Date</th><th>Staff</th><th>In</th><th>Out</th><th>Hours</th><th>Status</th></tr>'+(r.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.name)}<br><small>${esc(x.position)}</small></td><td>${tm(x.fi)}${ph(x.fi)}</td><td>${tm(x.lo)}${ph(x.lo)}</td><td>${hrs(x.mins)}</td><td style="color:${x.st.startsWith('Late')?'#e0645a':'#5fd08a'}">${x.st}</td></tr>`).join('')||'<tr><td colspan=6>No records match.</td></tr>');
+ }else{
+  csvD={head:['Name','Position','Type','Time','Location','Lat','Lng','Accuracy(m)'],rows:lf.map(r=>[r.name,r.position,r.type,fmt(r.at),r.locationName,r.lat,r.lng,r.accuracy])};
+  $('rtab').innerHTML='<tr><th>Staff</th><th>Type</th><th>Time</th><th>Place</th></tr>'+(lf.map(r=>`<tr><td>${esc(r.name)}<br><small>${esc(r.position)}</small></td><td>${r.type}</td><td>${fmt(r.at)}${ph(r)}</td><td>${esc(r.locationName)}</td></tr>`).join('')||'<tr><td colspan=4>No records match.</td></tr>')}}
+$('rl').onclick=async()=>{const f=$('rf').value||day(now()),t=$('rt').value||f;$('rtab').dataset.ran=1;try{[last,lastM]=await Promise.all([q(f,t),qm(f,t)]);
+ if($('rv').value==='abs'){const ii=isSA()?$('rinst').value:me.instId;if(!ii){lastU=[];$('rtab').innerHTML='<tr><td>Choose a GLICO BRANCH above first.</td></tr>';return}lastU=(await db.collection('users').where('instId','==',ii).get()).docs.map(d=>({uid:d.id,...d.data()})).filter(u=>['staff','supervisor','super'].includes(u.role))}
+ if(isSA()&&$('rinst').value){const k=$('rinst').value;last=last.filter(x=>x.instId===k);lastM=lastM.filter(x=>x.instId===k)}render()}catch(e){$('rtab').innerHTML='<tr><td>Could not load records. Check your connection.</td></tr>'}};
+$('rv').onchange=()=>{if($('rv').value==='abs'&&!lastU.length)$('rl').onclick();else render()};$('rq').oninput=render;
+document.querySelectorAll('.chips button').forEach(c=>c.onclick=()=>{$('rt').value=day(now());$('rf').value=day(new Date(now()-(+c.dataset.d)*864e5));$('rl').onclick()});
+$('rx').onclick=()=>{if(!me||!['admin','supervisor','super','superadmin'].includes(me.role)||!csvD.rows.length)return;const c=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const t=[csvD.head.map(c).join(','),...csvD.rows.map(r=>r.map(c).join(','))].join('\n');
+ saveFile('attendance-'+$('rv').value+'.csv','text/csv','\ufeff'+t)};
+
+/* ---------- admin ---------- */
+$('lu').onclick=()=>pos?($('la').value=pos.latitude.toFixed(6),$('lg').value=pos.longitude.toFixed(6)):alert('Waiting for GPS.');
+$('ls').onclick=async()=>{const n=$('ln').value.trim(),a=+$('la').value,g=+$('lg').value,r=+$('lr').value;if(!n||!a||!g||r<10)return alert('Enter a name, coordinates and a radius of at least 10 m.');
+ if(!mi())return alert('Choose a GLICO BRANCH first.');await db.collection('locations').add({name:n,lat:a,lng:g,radius:r,active:true,instId:mi()});['ln','la','lg'].forEach(i=>$(i).value='');await loadLocs(mi());admin()};
+let ainstBusy=0;
+const gen=()=>{const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789',a=new Uint8Array(8);crypto.getRandomValues(a);return[...a].map(x=>A[x%A.length]).join('')};
+async function loadAllInsts(){const s=await db.collection('institutions').get();allInsts=s.docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>x.name.localeCompare(y.name));
+ const o=allInsts.map(i=>`<option value="${i.id}">${esc(i.name)}${i.active?'':' (inactive)'}</option>`).join(''),k=$('ainst').value,r=$('rinst').value;
+ $('ainst').innerHTML='<option value="">Choose a GLICO BRANCH…</option>'+o;$('ainst').value=k;$('rinst').innerHTML='<option value="">All GLICO BRANCHES</option>'+o;$('rinst').value=r;const kg=$('mgi').value;$('mgi').innerHTML='<option value="">Choose the GLICO BRANCH that owns the old data…</option>'+o;$('mgi').value=kg;const kc=$('cli').value;$('cli').innerHTML='<option value="">All GLICO BRANCHES</option>'+o;$('cli').value=kc;const kb=$('bki').value;$('bki').innerHTML='<option value="">All GLICO BRANCHES</option>'+o;$('bki').value=kb;
+ $('intab').innerHTML='<tr><th>GLICO BRANCH</th><th>Code</th><th></th></tr>'+allInsts.map(i=>`<tr><td>${esc(i.name)}</td><td>${esc(i.code)}</td><td><a href="#" data-ia="${i.id}">${i.active?'Deactivate':'Activate'}</a><br><a href="#" data-ir="${i.id}">Rename</a></td></tr>`).join('');
+ $('intab').querySelectorAll('[data-ia]').forEach(a=>a.onclick=async e=>{e.preventDefault();const i=allInsts.find(x=>x.id===a.dataset.ia),v=!i.active,b=db.batch();b.update(db.collection('institutions').doc(i.id),{active:v});b.update(db.collection('instPublic').doc(i.id),{active:v});await b.commit();admin()});
+ $('intab').querySelectorAll('[data-ir]').forEach(a=>a.onclick=async e=>{e.preventDefault();const i=allInsts.find(x=>x.id===a.dataset.ir),n=(prompt('New name for this GLICO BRANCH',i.name)||'').trim();
+  if(!n||n===i.name)return;try{const b=db.batch();b.update(db.collection('institutions').doc(i.id),{name:n});b.update(db.collection('instPublic').doc(i.id),{name:n});await b.commit();say('inmsg','Renamed to '+esc(n)+'. Staff see the new name the next time they log in.','good');admin()}catch(x){say('inmsg','Could not rename. '+why(x),'bad')}})}
+$('inadd').onclick=async()=>{const n=$('inn').value.trim();if(!n)return say('inmsg','Enter the GLICO BRANCH name.','bad');
+ try{const r=db.collection('institutions').doc(),b=db.batch();b.set(r,{name:n,code:gen(),active:true,created:TS()});b.set(db.collection('instPublic').doc(r.id),{name:n,active:true});await b.commit();$('inn').value='';say('inmsg','GLICO BRANCH added.','good');admin()}catch(e){say('inmsg','Could not add. '+why(e),'bad')}};
+$('ainst').onchange=()=>admin();$('rinst').onchange=()=>$('rl').onclick();
+$('jcn').onclick=async()=>{const i=mi();if(!i)return;if(!confirm('Generate a new GLICO BRANCH code? The old code will stop working.'))return;try{await db.collection('institutions').doc(i).update({code:gen()});admin()}catch(e){alert('Could not change the code. '+why(e))}};
+const ser=v=>v&&typeof v==='object'?(v.toDate&&v.seconds!==undefined?{__ts:[v.seconds,v.nanoseconds]}:Array.isArray(v)?v.map(ser):Object.fromEntries(Object.entries(v).map(([k,x])=>[k,ser(x)]))):v;
+const des=v=>v&&typeof v==='object'?(v.__ts?new firebase.firestore.Timestamp(v.__ts[0],v.__ts[1]):Array.isArray(v)?v.map(des):Object.fromEntries(Object.entries(v).map(([k,x])=>[k,des(x)]))):v;
+$('bkd').onclick=async()=>{
+ const i=isSA()?$('bki').value:me.instId,inc=$('bkp').checked;if(!isSA()&&!i)return;
+ $('bkd').disabled=true;say('bkm','Preparing the backup. This can take a while…','');
+ try{const q=c=>i?db.collection(c).where('instId','==',i):db.collection(c),B={app:'atds',version:1,created:new Date().toISOString(),scope:i||'all',collections:{}};
+  for(const c of ['users','locations','attendance','movements','reports'].concat(inc?['photos']:[]))B.collections[c]=(await q(c).get()).docs.filter(d=>d.data().role!=='superadmin').map(d=>({id:d.id,data:ser(d.data())}));
+  if(isSA())B.collections.institutions=(await db.collection('institutions').get()).docs.filter(d=>!i||d.id===i).map(d=>({id:d.id,data:ser(d.data())}));
+  const nm=i?((allInsts.find(x=>x.id===i)||{}).name||i):'all',fn='backup-'+String(nm).replace(/[^a-z0-9]+/gi,'-')+'-'+day(now())+'.json',txt=JSON.stringify(B),sum=Object.keys(B.collections).map(c=>B.collections[c].length+' '+c).join(', ');
+  if(IOS){say('bkm','Backup ready ('+(txt.length/1048576).toFixed(1)+' MB): '+sum+'. Tap the button below, then choose <b>Save to Files</b>.','good');const bt=document.createElement('button');bt.textContent='Save backup file';bt.onclick=async()=>{const r=await saveFile(fn,'application/json',txt);if(r==='shared')say('bkm','Backup saved: '+sum+'.','good')};$('bkm').appendChild(bt)}
+  else{await saveFile(fn,'application/json',txt);say('bkm','Backup downloaded: '+sum+'.','good')}
+ }catch(e){say('bkm','Backup failed. '+why(e),'bad')}
+ $('bkd').disabled=false};
+$('bkr').onclick=async()=>{
+ const f=$('bku').files[0];if(!f)return say('bkm','Choose a backup file first.','bad');
+ let B;try{B=JSON.parse(await f.text())}catch(e){return say('bkm','That file is not a valid backup.','bad')}
+ if(B.app!=='atds'||!B.collections)return say('bkm','That file is not a backup from this app.','bad');
+ const OK=['users','locations','attendance','movements','reports','photos'].concat(isSA()?['institutions']:[]),own=x=>isSA()||(x.data&&x.data.instId===me.instId),names=Object.keys(B.collections).filter(c=>OK.includes(c)),tot=names.reduce((n,c)=>n+B.collections[c].filter(own).length,0);
+ if(!tot)return say('bkm','This file has no records for '+(isSA()?'this app':'your GLICO BRANCH')+'.','bad');
+ if(!confirm('Restore '+tot+' record(s) from a backup made '+(B.created||'')+'? Records with the same ID are overwritten. Nothing is deleted.'+(isSA()?'':' Only records of your own GLICO BRANCH are restored.')))return;
+ $('bkr').disabled=true;say('bkm','Restoring…','');
+ try{const ops=[];names.forEach(c=>B.collections[c].filter(own).forEach(x=>{if(c==='users'&&x.data.role==='superadmin')return;ops.push([db.collection(c).doc(x.id),des(x.data)]);if(c==='institutions')ops.push([db.collection('instPublic').doc(x.id),{name:x.data.name,active:x.data.active!==false}])}));
+  for(let a=0;a<ops.length;a+=400){const b=db.batch();ops.slice(a,a+400).forEach(o=>b.set(o[0],o[1]));await b.commit()}
+  say('bkm','Restored '+ops.length+' record(s).','good');admin()}
+ catch(e){say('bkm','Restore stopped. '+why(e),'bad')}
+ $('bkr').disabled=false};
+$('clgo').onclick=async()=>{
+ const i=$('cli').value,f=$('clf').value,t=$('clt').value,cs=[...document.querySelectorAll('.clc:checked')].map(x=>x.value);
+ if(!f||!t)return say('clm','Choose the From and To dates.','bad');
+ if(!cs.length)return say('clm','Tick at least one kind of record to clear.','bad');
+ const nm=i?((allInsts.find(x=>x.id===i)||{}).name||'this GLICO BRANCH'):'ALL GLICO BRANCHES';
+ if(prompt('This permanently deletes the selected records for '+nm+' from '+f+' to '+t+'. Type DELETE to confirm.')!=='DELETE')return say('clm','Cancelled. Nothing was deleted.','');
+ $('clgo').disabled=true;say('clm','Working…','');
+ try{const refs=[],ph=new Set(),n={};
+  for(const c of cs){n[c]=0;(await db.collection(c).get()).docs.forEach(d=>{const x=d.data();if(i&&x.instId!==i)return;const dt=x.date||(x.at?day(x.at.toDate()):'');if(!(dt>=f&&dt<=t))return;refs.push(d.ref);n[c]++;if(x.photoId)ph.add(x.photoId)})}
+  ph.forEach(p=>refs.push(db.collection('photos').doc(p)));
+  for(let a=0;a<refs.length;a+=400){const b=db.batch();refs.slice(a,a+400).forEach(r=>b.delete(r));await b.commit()}
+  say('clm','Deleted: '+Object.keys(n).map(k=>n[k]+' '+k).join(', ')+(ph.size?', '+ph.size+' photo(s)':'')+'.','good')
+ }catch(e){say('clm','Clearing stopped. '+why(e),'bad')}
+ $('clgo').disabled=false};
+$('mgo').onclick=async()=>{
+ const i=$('mgi').value;if(!i)return say('mgm','Choose the GLICO BRANCH that owns the old data.','bad');
+ const I=allInsts.find(x=>x.id===i);if(!confirm('Assign ALL old records that have no GLICO BRANCH to '+I.name+'? This cannot be undone.'))return;
+ $('mgo').disabled=true;say('mgm','Working…','');
+ try{const ops=[],ph=new Set();
+  for(const c of ['users','locations','attendance','movements','reports','live']){(await db.collection(c).get()).docs.forEach(d=>{const x=d.data();if(x.instId||x.role==='superadmin')return;ops.push(d.ref);if(x.photoId)ph.add(x.photoId)})}
+  ph.forEach(p=>ops.push(db.collection('photos').doc(p)));
+  let ok=0,bad=0;
+  for(let a=0;a<ops.length;a+=400){const ch=ops.slice(a,a+400);
+   try{const b=db.batch();ch.forEach(r=>b.update(r,{instId:i}));await b.commit();ok+=ch.length}
+   catch(e){for(const r of ch){try{await r.update({instId:i});ok++}catch(x){bad++}}}}
+  say('mgm',ok+' record(s) assigned to '+esc(I.name)+(bad?', '+bad+' skipped (missing or refused)':'')+'. Old users can now log in with this GLICO BRANCH selected.',bad?'':'good')
+ }catch(e){say('mgm','Migration stopped. '+why(e),'bad')}
+ $('mgo').disabled=false};
+async function admin(){
+ if(isSA())await loadAllInsts();const i0=mi();
+ if(!i0){['ltab','stab','tree','tlist','tslist','tsup','tsuper','mvA','mvB'].forEach(x=>$(x).innerHTML='');$('jc').textContent='';return}
+ await loadLocs(i0);try{const ci=isSA()?allInsts.find(x=>x.id===i0):(await db.collection('institutions').doc(i0).get()).data();$('jc').textContent=ci&&ci.code||''}catch(e){}
+ $('ltab').innerHTML='<tr><th>Location</th><th>Radius</th><th></th></tr>'+locs.map(l=>`<tr><td>${esc(l.name)}</td><td>${l.radius} m</td><td><a href="#" data-d="${l.id}">Remove</a></td></tr>`).join('');
+ $('ltab').querySelectorAll('[data-d]').forEach(a=>a.onclick=async e=>{e.preventDefault();if(confirm('Remove this location?')){await db.collection('locations').doc(a.dataset.d).update({active:false});await loadLocs(mi());admin()}});
+ const s=await db.collection('users').where('instId','==',i0).get(),U={};s.docs.forEach(d=>{U[d.id]=d.data()});teamsUI(U);const opts=(role,cur)=>'<option value="">None</option>'+s.docs.filter(d=>d.data().role===role).map(d=>`<option value="${d.id}"${cur===d.id?' selected':''}>${esc(d.data().name)}</option>`).join('');
+ $('stab').innerHTML='<tr><th>Staff</th><th>Role</th><th>Supervisor / reports to</th><th>Locations (none = all)</th><th>Phone</th><th></th></tr>'+s.docs.map(d=>{const u=d.data();return`<tr><td>${esc(u.name)}<br><small>${esc(u.position)}</small></td>
+ <td><select data-r="${d.id}"><option${u.role==='staff'?' selected':''}>staff</option><option${u.role==='supervisor'?' selected':''}>supervisor</option><option value="super"${u.role==='super'?' selected':''}>senior supervisor</option><option${u.role==='admin'?' selected':''}>admin</option></select></td>
+ <td>${u.role==='staff'?`<select data-s="${d.id}">${opts('supervisor',u.supervisorId)}</select>`:u.role==='supervisor'?`<select data-s="${d.id}">${opts('super',u.supervisorId)}</select>`:'–'}</td>
+ <td><select multiple data-l="${d.id}" size="3">${locs.map(l=>`<option value="${l.id}"${(u.locations||[]).includes(l.id)?' selected':''}>${esc(l.name)}</option>`).join('')}</select></td>
+ <td>${u.deviceId?`<a href="#" data-x="${d.id}">Reset</a>`:'Not set'}</td><td>${(u.role!=='admin'||isSA())?`<a href="#" data-del="${d.id}">Delete</a>`:''}</td></tr>`}).join('');
+ $('stab').querySelectorAll('[data-s]').forEach(x=>{x.onchange=async()=>{const id=x.dataset.s,v=x.value||null,u=U[id];
+  if(u.role==='staff'){await db.collection('users').doc(id).update({supervisorId:v,superId:v&&U[v]?U[v].supervisorId||null:null})}
+  else{const b=db.batch();b.update(db.collection('users').doc(id),{supervisorId:v});Object.keys(U).filter(k=>U[k].role==='staff'&&U[k].supervisorId===id).forEach(k=>b.update(db.collection('users').doc(k),{superId:v}));await b.commit()}
+  admin()}});
+ $('stab').querySelectorAll('[data-x]').forEach(a=>a.onclick=async e=>{e.preventDefault();if(confirm('Reset this staff member\'s phone? They can then log in from a new phone.')){await db.collection('users').doc(a.dataset.x).update({deviceId:firebase.firestore.FieldValue.delete()});admin()}});
+ $('stab').querySelectorAll('[data-del]').forEach(a=>a.onclick=async e=>{e.preventDefault();const id=a.dataset.del,u=U[id];
+  if(!confirm('Delete '+u.name+'? They will no longer be able to use the app. Their past attendance records are kept. This cannot be undone.'))return;
+  try{const b=db.batch();b.delete(db.collection('users').doc(id));
+   Object.keys(U).forEach(k=>{const x=U[k];if(x.supervisorId===id)b.update(db.collection('users').doc(k),x.role==='staff'?{supervisorId:null,superId:null}:{supervisorId:null});else if(x.role==='staff'&&x.superId===id)b.update(db.collection('users').doc(k),{superId:null})});
+   await b.commit();try{await db.collection('live').doc(id).delete()}catch(x){}admin()}
+  catch(x){alert('Could not delete. '+why(x))}});
+ $('stab').querySelectorAll('[data-r]').forEach(x=>x.onchange=()=>db.collection('users').doc(x.dataset.r).update({role:x.value}).then(()=>admin()));
+ $('stab').querySelectorAll('[data-l]').forEach(x=>x.onchange=()=>db.collection('users').doc(x.dataset.l).update({locations:[...x.selectedOptions].map(o=>o.value)}))}
+document.addEventListener('click',async e=>{const a=e.target.closest&&e.target.closest('[data-p]');if(!a)return;e.preventDefault();
+ $('pvi').removeAttribute('src');$('pvi').hidden=true;$('pvm').textContent='Loading…';$('pv').classList.remove('hide');
+ try{const d=await db.collection('photos').doc(a.dataset.p).get();if(d.exists){$('pvi').src=d.data().data;$('pvi').hidden=false;$('pvm').textContent=''}else $('pvm').textContent='No photo was saved for this record.'}catch(x){$('pvm').textContent='Could not load the selfie.'}});
+$('pvc').onclick=()=>$('pv').classList.add('hide');
+setInterval(async()=>{if(!me||isSA())return;try{await loadLocs();const u=await db.collection('users').doc(me.uid).get();if(u.exists){me.locations=u.data().locations||[];me.role=u.data().role||me.role;me.supervisorId=u.data().supervisorId||null;me.superId=u.data().superId||null}if(pos)check()}catch(e){}},60000);
+/* ---------- field movement + home ---------- */
+const NL=String.fromCharCode(10);let fphoto=null,flast=null,fcfg={},fToday=0;
+try{fcfg=JSON.parse(localStorage.getItem('fr_cfg')||'{}')}catch(e){}
+['sn','sp','se'].forEach(k=>{$(k).value=fcfg[k]||''});if(fcfg.sp||fcfg.se)$('setup').open=false;
+$('ss').onclick=()=>{['sn','sp','se'].forEach(k=>{fcfg[k]=$(k).value.trim()});fcfg.sp=(fcfg.sp||'').replace(/[^0-9]/g,'');try{localStorage.setItem('fr_cfg',JSON.stringify(fcfg))}catch(e){};$('setup').open=false};
+function fshow(){$('fwhere').textContent=pos?pos.latitude.toFixed(6)+', '+pos.longitude.toFixed(6)+' (accuracy about '+Math.round(pos.accuracy)+' m)':'Waiting for your location…';$('fsave').disabled=!pos}
+function fset(d){fphoto=d;$('fprev').src=d;$('fprev').hidden=false;$('ferr').innerHTML=''}
+$('fcam').onclick=async()=>{try{fset(await selfie(()=>[now().toLocaleString('en-GB',SF),me.name+' | FIELD | '+(pos?pos.latitude.toFixed(5)+', '+pos.longitude.toFixed(5):'')],'environment',800))}catch(e){if(e.message!=='cancel')say('ferr','Camera not available. Use Upload image instead.','bad')}};
+$('fup').onchange=function(){const f=this.files[0];if(!f)return;const im=new Image(),u=URL.createObjectURL(f);
+ im.onload=()=>{const k=Math.min(1,800/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);fset(c.toDataURL('image/jpeg',.6));URL.revokeObjectURL(u)};
+ im.onerror=()=>say('ferr','Could not load that photo.','bad');im.src=u};
+$('fsave').onclick=async()=>{if(!pos)return;$('fsave').disabled=true;
+ const id=me.uid+'_m'+Date.now(),t=now(),rec={uid:me.uid,name:me.name,position:me.position,lat:pos.latitude,lng:pos.longitude,accuracy:Math.round(pos.accuracy),note:$('fnote').value.trim().slice(0,400),date:day(t),y:t.getUTCFullYear(),m:t.getUTCMonth()+1,d:t.getUTCDate(),deviceId:DEV,instId:me.instId||null,supervisorId:me.supervisorId||null,superId:me.superId||null,at:TS()};
+ const w=(n,pr)=>pr.catch(e=>{e.step=n;throw e});let p1=Promise.resolve();
+ if(fphoto){p1=w('photo',db.collection('photos').doc(id).set({uid:me.uid,data:fphoto,instId:me.instId||null,supervisorId:me.supervisorId||null,superId:me.superId||null,created:TS()}));rec.photoId=id}
+ const p2=w('field record',db.collection('movements').doc(id).set(rec));
+ try{await Promise.race([Promise.all([p1,p2]),new Promise((_,r)=>setTimeout(()=>r(new Error('slow')),9000))]);say('fm','Record saved.','good')}
+ catch(e){if(e.message!=='slow'){say('fm','Could not save the '+(e.step||'record')+'. '+why(e),'bad');fshow();return}say('fm','Saved on this phone. It will upload when you are back online.','good')}
+ flast={...rec,local:t.toLocaleString('en-GB',SF),photo:fphoto};$('sendCard').classList.remove('hide');
+ $('fnote').value='';fphoto=null;$('fprev').hidden=true;fshow();fcount()};
+const fmsg=r=>'Field record from '+r.name+NL+'Date and time: '+r.local+NL+'Location: '+r.lat.toFixed(6)+', '+r.lng.toFixed(6)+' (about '+r.accuracy+' m)'+NL+'Map: https://maps.google.com/?q='+r.lat+','+r.lng+(r.note?NL+'Note: '+r.note:'');
+function fneed(k,t){if(!fcfg[k]){$('setup').open=true;$('setup').scrollIntoView();alert('Add your supervisor '+t+' first.');return false}return true}
+$('wa').onclick=()=>{if(flast&&fneed('sp','phone number')){const u='https://wa.me/'+fcfg.sp+'?text='+encodeURIComponent(fmsg(flast));if(!window.open(u,'_blank'))location.href=u}};
+$('sms').onclick=()=>{if(flast&&fneed('sp','phone number'))location.href='sms:+'+fcfg.sp+'?body='+encodeURIComponent(fmsg(flast))};
+$('mail').onclick=()=>{if(flast&&fneed('se','email'))location.href='mailto:'+fcfg.se+'?subject='+encodeURIComponent('Field record '+flast.local)+'&body='+encodeURIComponent(fmsg(flast))};
+$('share').onclick=()=>{if(!flast)return;const d={title:'Field record',text:fmsg(flast)};
+ if(flast.photo){try{const bs=atob(flast.photo.split(',')[1]),a=new Uint8Array(bs.length);for(let i=0;i<bs.length;i++)a[i]=bs.charCodeAt(i);const f=new File([a],'record.jpg',{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]}))d.files=[f]}catch(e){}}
+ if(navigator.share)navigator.share(d).catch(()=>{});else alert('Sharing is not available here. Use WhatsApp, SMS or Email.')};
+async function fcount(){try{const d=day(now()),all=await qm(day(new Date(now()-30*864e5)),d,true);fToday=all.filter(r=>r.date===d).length;
+ $('flist').innerHTML='<tr><th>Time</th><th>Where</th><th>Note</th></tr>'+(all.map(x=>`<tr><td>${fmt(x.at)}${x.photoId?ph({id:x.photoId}):''}</td><td><a href="https://maps.google.com/?q=${x.lat},${x.lng}" target="_blank" rel="noopener">Map</a></td><td>${esc(x.note)}</td></tr>`).join('')||'<tr><td colspan=3>No field records yet.</td></tr>');homeStat()}catch(e){}}
+function homeStat(){$('ts1').textContent=st.out?'Signed in and out today':st.in?'Signed in. Sign out when you leave':'Not signed in yet';$('ts2').textContent=fToday?fToday+' field record(s) today':'Record where you are'}
+document.querySelectorAll('[data-go]').forEach(t=>{t.onclick=()=>document.querySelector('.tabs button[data-t="'+t.dataset.go+'"]').click()});
+/* ---------- reports: supervisor -> senior supervisor ---------- */
+$('sendrep').onclick=async()=>{
+ if(!me.supervisorId)return alert('An admin has not assigned your Senior Supervisor yet.');
+ if(!last.length&&!lastM.length)return alert('Tap Show first to load the records you want to report.');
+ const f=$('rf').value||day(now()),t=$('rt').value||f,mine=last.filter(r=>r.supervisorId===me.uid),mm=lastM.filter(r=>r.supervisorId===me.uid),cn=counts(summarise(mine,$('late').value)),fc={};
+ mm.forEach(r=>{fc[r.uid]=(fc[r.uid]||0)+1});
+ const staff=cn.map(o=>({name:o.name,position:o.position,days:o.d,late:o.l,mins:Math.round(o.m),field:fc[o.uid]||0}));
+ Object.keys(fc).forEach(u=>{if(!cn.some(o=>o.uid===u)){const x=mm.find(r=>r.uid===u);staff.push({name:x.name,position:x.position,days:0,late:0,mins:0,field:fc[u]})}});
+ if(!staff.length)return alert('There are no records from your staff in this period.');
+ if(!confirm('Send this report for '+f+' to '+t+' to your Senior Supervisor?'))return;
+ const note=(prompt('Add a short note for your Senior Supervisor (optional)')||'').slice(0,300);
+ try{await db.collection('reports').add({instId:me.instId||null,fromUid:me.uid,fromName:me.name,toUid:me.supervisorId,from:f,to:t,lateAfter:$('late').value,staff,note,read:false,at:TS()});alert('Report sent.')}catch(e){alert('Could not send the report. Try again.')}};
+async function loadReports(){
+ const c=db.collection('reports');let sn;
+ if(isSA())sn=await c.get();else if(me.role==='admin')sn=await scope(c).get();else if(me.role==='super')sn=await c.where('toUid','==',me.uid).get();else sn=await c.where('fromUid','==',me.uid).get();
+ const rows=sn.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>sec(b)-sec(a));
+ $('reph').textContent=me.role==='supervisor'?'Reports I have sent':'Reports received';
+ $('reptab').innerHTML='<tr><th>Sent</th><th>From</th><th>Period</th><th></th></tr>'+(rows.map(r=>`<tr><td>${fmt(r.at)}</td><td>${esc(r.fromName)}</td><td>${esc(r.from)} to ${esc(r.to)}</td><td><a href="#" data-r="${r.id}">${me.uid===r.toUid&&!r.read?'<b>Open (new)</b>':'Open'}</a></td></tr>`).join('')||'<tr><td colspan=4>No reports yet.</td></tr>');
+ $('reptab').querySelectorAll('[data-r]').forEach(a=>{a.onclick=e=>{e.preventDefault();openReport(rows.find(r=>r.id===a.dataset.r))}})}
+function openReport(r){
+ const T=r.staff.reduce((o,x)=>({d:o.d+x.days,l:o.l+x.late,m:o.m+x.mins,f:o.f+x.field}),{d:0,l:0,m:0,f:0});
+ $('rmb').innerHTML=`<h2>Report from ${esc(r.fromName)}</h2><p>Period: ${esc(r.from)} to ${esc(r.to)}<br>Sent: ${fmt(r.at)}<br>Late after: ${esc(r.lateAfter||'')}</p>${r.note?'<p>Note: '+esc(r.note)+'</p>':''}
+ <table><tr><th>Staff</th><th>Days present</th><th>Late</th><th>Hours</th><th>Field records</th></tr>${r.staff.map(x=>`<tr><td>${esc(x.name)}<br><small>${esc(x.position)}</small></td><td>${x.days}</td><td>${x.late}</td><td>${hrs(x.mins)}</td><td>${x.field}</td></tr>`).join('')}<tr><th>Total</th><th>${T.d}</th><th>${T.l}</th><th>${hrs(T.m)}</th><th>${T.f}</th></tr></table>`;
+ $('rmod').classList.remove('hide');
+ if(me.uid===r.toUid&&!r.read){db.collection('reports').doc(r.id).update({read:true}).then(()=>{r.read=true;loadReports()}).catch(()=>{})}}
+$('rmc').onclick=()=>$('rmod').classList.add('hide');
+/* ---------- live location: staff shares, supervisor watches ---------- */
+let shareOn=false,lastShare=0,lastSent=null,wl=null,liveUn=[],liveRows={};
+async function pushLive(force){
+ if(!shareOn||!pos)return;const n=Date.now(),moved=lastSent?dist(lastSent.a,lastSent.b,pos.latitude,pos.longitude):999;
+ if(!force&&(n-lastShare<30000||(moved<15&&n-lastShare<120000)))return;lastShare=n;
+ try{await db.collection('live').doc(me.uid).set({uid:me.uid,name:me.name,position:me.position,lat:pos.latitude,lng:pos.longitude,accuracy:Math.round(pos.accuracy),instId:me.instId||null,supervisorId:me.supervisorId||null,superId:me.superId||null,at:TS()});
+  lastSent={a:pos.latitude,b:pos.longitude};$('lst').textContent='Sharing live. Last sent '+now().toLocaleTimeString('en-GB',{timeZone:'Africa/Accra',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true})}
+ catch(e){$('lst').textContent='Could not send your location. '+why(e)}}
+function setShareUI(){$('lbtn').textContent=shareOn?'Stop sharing':'Share my live location with my supervisor';$('lbtn').className=shareOn?'':'alt';if(!shareOn)$('lst').textContent=''}
+async function stopShare(){shareOn=false;lastSent=null;try{wl&&wl.release()}catch(e){}wl=null;try{await db.collection('live').doc(me.uid).delete()}catch(e){}setShareUI()}
+$('lbtn').onclick=async()=>{
+ if(shareOn)return stopShare();
+ if(!me.supervisorId)return alert('An admin has not assigned your supervisor yet.');
+ if(!pos)return alert('Waiting for your location. Try again in a moment.');
+ if(!confirm('Your supervisor will see where you are, live, until you tap Stop sharing. Continue?'))return;
+ shareOn=true;lastShare=0;setShareUI();await pushLive(true);try{wl=await navigator.wakeLock.request('screen')}catch(e){}};
+document.addEventListener('visibilitychange',async()=>{if(shareOn&&document.visibilityState==='visible'){try{wl=await navigator.wakeLock.request('screen')}catch(e){}pushLive(true)}});
+function startLive(){stopLive();if(!me)return;const c=db.collection('live');
+ const qs=adm()?[scope(c)]:me.role==='super'?[c.where('superId','==',me.uid),c.where('supervisorId','==',me.uid)]:[c.where('supervisorId','==',me.uid)];
+ qs.forEach((q,i)=>{liveUn.push(q.onSnapshot(sn=>{liveRows[i]=sn.docs.map(d=>({id:d.id,...d.data()}));renderLive()},e=>{$('livenote').textContent='Could not load live locations. '+why(e)}))})}
+function stopLive(){liveUn.forEach(f=>f());liveUn=[];liveRows={}}
+const ago=x=>x<60?'just now':x<3600?Math.floor(x/60)+' min ago':Math.floor(x/3600)+' h ago';
+function renderLive(){
+ const m={};Object.values(liveRows).forEach(a=>a.forEach(r=>{m[r.id]=r}));
+ const rows=Object.values(m).sort((a,b)=>String(a.name).localeCompare(String(b.name))),t=now().getTime()/1000;
+ $('livetab').innerHTML='<tr><th>Staff</th><th>Status</th><th>Where</th></tr>'+(rows.map(r=>{const age=r.at?Math.max(0,Math.round(t-r.at.seconds)):0,live=age<150;
+  return `<tr><td>${esc(r.name)}<br><small>${esc(r.position)}</small></td><td style="color:${live?'#5fd08a':'#13aef0'}">${live?'Live':'Last seen'}<br><small>${ago(age)}</small></td><td><a href="#" data-m="${esc(r.id)}">Show map</a><br><small>±${r.accuracy} m</small></td></tr>`}).join('')||'<tr><td colspan=3>Nobody is sharing a location with you right now.</td></tr>');
+ $('livetab').querySelectorAll('[data-m]').forEach(a=>{a.onclick=e=>{e.preventDefault();const r=m[a.dataset.m];if(!r)return;
+  $('maph').textContent=r.name;$('mapf').src='https://www.openstreetmap.org/export/embed.html?bbox='+(r.lng-.006)+'%2C'+(r.lat-.004)+'%2C'+(r.lng+.006)+'%2C'+(r.lat+.004)+'&layer=mapnik&marker='+r.lat+'%2C'+r.lng;
+  $('mapg').href='https://maps.google.com/?q='+r.lat+','+r.lng;$('mapcard').classList.remove('hide');$('mapcard').scrollIntoView()}})}
+setInterval(()=>{if(liveUn.length)renderLive()},20000);
+/* ---------- teams: who reports to whom ---------- */
+let selT=new Set(),selS=new Set();
+async function commitOps(ops){for(let i=0;i<ops.length;i+=400){const b=db.batch();ops.slice(i,i+400).forEach(o=>b.update(db.collection('users').doc(o[0]),o[1]));await b.commit()}}
+function teamsUI(U){
+ const ids=r=>Object.keys(U).filter(k=>U[k].role===r).sort((a,b)=>String(U[a].name).localeCompare(String(U[b].name)));
+ const sups=ids('supervisor'),supers=ids('super'),staff=ids('staff'),nm=k=>k&&U[k]?U[k].name:'nobody';
+ const keepA=$('tsup').value,keepB=$('tsuper').value;
+ $('tsup').innerHTML='<option value="">Choose a supervisor…</option>'+sups.map(k=>`<option value="${k}">${esc(U[k].name)} (${staff.filter(x=>U[x].supervisorId===k).length} staff)</option>`).join('');
+ $('tsuper').innerHTML='<option value="">Choose a Senior Supervisor…</option>'+supers.map(k=>`<option value="${k}">${esc(U[k].name)} (${sups.filter(x=>U[x].supervisorId===k).length} supervisors)</option>`).join('');
+ if(keepA&&U[keepA])$('tsup').value=keepA;if(keepB&&U[keepB])$('tsuper').value=keepB;
+ const pickT=()=>{selT=new Set(staff.filter(k=>U[k].supervisorId===$('tsup').value))};
+ const pickS=()=>{selS=new Set(sups.filter(k=>U[k].supervisorId===$('tsuper').value))};
+ const where=(k,X)=>{const c=U[k].supervisorId;return c===X?'':c?'with '+esc(nm(c)):'unassigned'};
+ const drawT=()=>{const X=$('tsup').value,q=($('tq').value||'').toLowerCase();
+  $('tlist').innerHTML=!X?'<p class="mut">Choose a supervisor to see the staff list.</p>':(staff.filter(k=>(U[k].name+' '+U[k].position).toLowerCase().includes(q)).map(k=>`<label class="chk"><input type="checkbox" data-k="${k}"${selT.has(k)?' checked':''}><span>${esc(U[k].name)}<br><small class="mut">${esc(U[k].position)}${where(k,X)?' · '+where(k,X):''}</small></span></label>`).join('')||'<p class="mut">No staff found.</p>')};
+ const drawS=()=>{const X=$('tsuper').value;
+  $('tslist').innerHTML=!X?'<p class="mut">Choose a Senior Supervisor to see the supervisors.</p>':(sups.map(k=>`<label class="chk"><input type="checkbox" data-k="${k}"${selS.has(k)?' checked':''}><span>${esc(U[k].name)}<br><small class="mut">${staff.filter(x=>U[x].supervisorId===k).length} staff${where(k,X)?' · '+where(k,X):''}</small></span></label>`).join('')||'<p class="mut">No supervisors yet. Set someone\'s role to supervisor first.</p>')};
+ pickT();pickS();drawT();drawS();
+ $('tsup').onchange=()=>{pickT();$('tmsg').innerHTML='';drawT()};$('tsuper').onchange=()=>{pickS();$('tsmsg').innerHTML='';drawS()};$('tq').oninput=drawT;
+ $('tlist').onchange=e=>{const c=e.target;if(c.dataset&&c.dataset.k){c.checked?selT.add(c.dataset.k):selT.delete(c.dataset.k)}};
+ $('tslist').onchange=e=>{const c=e.target;if(c.dataset&&c.dataset.k){c.checked?selS.add(c.dataset.k):selS.delete(c.dataset.k)}};
+ $('tall').onclick=()=>{staff.filter(k=>!U[k].supervisorId).forEach(k=>selT.add(k));drawT()};
+ $('tclr').onclick=()=>{selT=new Set();drawT()};
+ $('tsave').onclick=async()=>{const X=$('tsup').value;if(!X)return say('tmsg','Choose a supervisor first.','bad');
+  const ops=[];let a=0,r=0;
+  staff.forEach(k=>{const u=U[k];if(selT.has(k)&&u.supervisorId!==X){ops.push([k,{supervisorId:X,superId:U[X].supervisorId||null}]);a++}else if(!selT.has(k)&&u.supervisorId===X){ops.push([k,{supervisorId:null,superId:null}]);r++}});
+  if(!ops.length)return say('tmsg','No changes to save.','');
+  try{await commitOps(ops);say('tmsg',a+' added, '+r+' removed. Only new records follow the change; old records stay with the earlier supervisor.','good');admin()}catch(e){say('tmsg','Could not save. '+why(e),'bad')}};
+ $('tssave').onclick=async()=>{const Z=$('tsuper').value;if(!Z)return say('tsmsg','Choose a Senior Supervisor first.','bad');
+  const ops=[];let a=0,r=0;
+  sups.forEach(k=>{const u=U[k],mine=staff.filter(x=>U[x].supervisorId===k);
+   if(selS.has(k)&&u.supervisorId!==Z){ops.push([k,{supervisorId:Z}]);mine.forEach(x=>ops.push([x,{superId:Z}]));a++}
+   else if(!selS.has(k)&&u.supervisorId===Z){ops.push([k,{supervisorId:null}]);mine.forEach(x=>ops.push([x,{superId:null}]));r++}});
+  if(!ops.length)return say('tsmsg','No changes to save.','');
+  try{await commitOps(ops);say('tsmsg',a+' added, '+r+' removed.','good');admin()}catch(e){say('tsmsg','Could not save. '+why(e),'bad')}};
+ const blk=sv=>{const st=staff.filter(k=>U[k].supervisorId===sv);return `<details style="margin-left:14px"><summary>${esc(U[sv].name)} · ${st.length} staff</summary><div class="mut" style="margin-left:14px">${st.map(k=>esc(U[k].name)).join(', ')||'No staff yet'}</div></details>`};
+ const tree=supers.map(z=>{const m=sups.filter(x=>U[x].supervisorId===z);return `<details open><summary><b>${esc(U[z].name)}</b> · Senior Supervisor · ${m.length} supervisor(s)</summary>${m.map(blk).join('')||'<p class="mut" style="margin-left:14px">No supervisors yet.</p>'}</details>`});
+ const loose=sups.filter(x=>!U[x].supervisorId);if(loose.length)tree.push(`<details open><summary><b>Supervisors with no Senior Supervisor</b> · ${loose.length}</summary>${loose.map(blk).join('')}</details>`);
+ const un=staff.filter(k=>!U[k].supervisorId);
+ tree.push(un.length?`<p style="color:#13aef0">${un.length} staff have no supervisor, so only they and admins can see their records: ${un.map(k=>esc(U[k].name)).join(', ')}</p>`:'<p style="color:#5fd08a">Every staff member has a supervisor.</p>');
+
+ const mvOpt=()=>'<option value="">Choose a supervisor…</option>'+sups.map(k=>`<option value="${k}">${esc(U[k].name)} (${staff.filter(x=>U[x].supervisorId===k).length} staff)</option>`).join('');
+ const kA=$('mvA').value,kB=$('mvB').value;$('mvA').innerHTML=mvOpt();$('mvB').innerHTML=mvOpt();if(kA&&U[kA])$('mvA').value=kA;if(kB&&U[kB])$('mvB').value=kB;
+ $('mvgo').onclick=async()=>{const A=$('mvA').value,B=$('mvB').value;
+  if(!A||!B)return say('mvmsg','Choose both supervisors.','bad');if(A===B)return say('mvmsg','Choose two different supervisors.','bad');
+  const k=staff.filter(x=>U[x].supervisorId===A);if(!k.length)return say('mvmsg',U[A].name+' has no staff to move.','bad');
+  if(!confirm('Move all '+k.length+' staff from '+U[A].name+' to '+U[B].name+'?'))return;
+  try{await commitOps(k.map(x=>[x,{supervisorId:B,superId:U[B].supervisorId||null}]));say('mvmsg',k.length+' staff moved from '+U[A].name+' to '+U[B].name+'. Only new records follow the change; old records stay with the earlier supervisor.','good');admin()}catch(e){say('mvmsg','Could not save. '+why(e),'bad')}};
+ $('tree').innerHTML=tree.join('')}
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
