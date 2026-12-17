@@ -66,14 +66,14 @@ input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;accent-color:#e
 <!-- AUTH -->
 <section id="auth" class="card">
  <h2 id="at">Log in</h2>
- <div id="instw"><label>GLICO BRANCH</label><select id="ri"></select></div><div id="setf" class="hide"><label>Full name</label><input id="sn2"><label>Setup key</label><input id="sk" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off"></div><div id="regf" class="hide"><label>GLICO BRANCH code</label><input id="rj" autocapitalize="characters" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="Ask your GLICO BRANCH admin"><label>Full name</label><input id="rn"><label>Position</label><select id="rp"><option value="">Select position</option><option>Field Marketer</option><option>Supervisor</option><option>Super Supervisor</option></select></div>
+ <div id="instw"><label>GLICO BRANCH</label><select id="ri"></select></div><div id="setf" class="hide"><label>Full name</label><input id="sn2"><label>Setup key</label><input id="sk" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off"></div><div id="regf" class="hide"><label>GLICO BRANCH code</label><input id="rj" autocapitalize="characters" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="Ask your GLICO BRANCH admin"><label>Full name</label><input id="rn"><label>Position</label><select id="rp"><option value="">Select position</option><option>Field Marketer</option><option>Supervisor</option><option>Super Supervisor</option></select><p class="mut" style="margin:6px 0 0">Supervisor and Super Supervisor accounts get team access once your GLICO BRANCH admin approves them.</p></div>
  <label>Username</label><input id="un" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" enterkeyhint="go">
  <label>Password</label><div class="pwf"><input id="pw" type="password" autocomplete="current-password"><button type="button" class="eye" id="eye" aria-label="Show password">👁</button></div>
  <button id="go">Log in</button><button id="sw" class="alt">Create an account</button><div id="am"></div><p class="mut" style="text-align:center;margin:10px 0 0"><a href="#" id="su">Platform owner setup</a></p>
 </section>
 <!-- APP -->
 <div id="app" class="hide">
- <div class="tabs"><button data-t="home" class="on">Home</button><button data-t="me">Attendance</button><button data-t="fld">Field</button><button data-t="rec">Records</button><button data-t="live" class="rep hide">Live</button><button data-t="rep" class="rep hide">Reports</button><button data-t="adm" class="adm hide">Admin</button></div>
+ <div class="tabs"><button data-t="home" class="on">Home</button><button data-t="me">Attendance</button><button data-t="fld">Field</button><button data-t="rec">Records</button><button data-t="live" class="rep hide">Live</button><button data-t="rep" class="rep hide">Reports</button><button data-t="team" class="tm hide">My Team</button><button data-t="adm" class="adm hide">Admin</button></div>
  <section id="t-home"><div class="card"><h2 id="hi">Welcome</h2><div id="who" style="font-size:12px;color:var(--mut);margin:-4px 0 10px"></div><div class="tiles">
   <button class="tile" data-go="me"><b>Attendance</b><span id="ts1">Sign in and out</span></button>
   <button class="tile" data-go="fld"><b>Field record</b><span id="ts2">Record where you are</span></button>
@@ -107,14 +107,15 @@ input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;accent-color:#e
   <div class="chips"><button data-d="0">Today</button><button data-d="6">Last 7 days</button><button data-d="29">Last 30 days</button></div>
   <label class="sa hide">GLICO BRANCH</label><select id="rinst" class="sa hide"></select><label>Search</label><input id="rq" type="search" placeholder="Staff name, position, place, Late, or a date like 2026-10-07"><div id="rc" style="color:var(--mut);font-size:12px;margin-top:6px"></div>
   <div class="row" style="margin-top:4px"><div><label>View</label><select id="rv"><option value="sum">Daily summary</option><option value="all">All entries</option><option value="mv">Field movements</option></select></div><div><label>Late after</label><input type="time" id="late" value="08:00"></div></div>
-  <label class="chk adm hide"><input type="checkbox" id="wkd" checked><span>Absent view: skip Saturdays and Sundays</span></label>
+  <label class="chk wk hide"><input type="checkbox" id="wkd" checked><span>Absent view: skip Saturdays and Sundays</span></label>
   <div class="row" style="margin-top:12px"><button id="rl">Show</button><button id="rx" class="alt" style="margin-top:0">Export CSV</button></div>
-  <button id="sendrep" class="alt hide">Send report to my Senior Supervisor</button>
+  <button id="sendrep" class="alt hide">Send report to my Super Supervisor</button>
   <div class="tbl" style="margin-top:10px"><table id="rtab"></table></div>
   <h2 style="margin-top:18px">Count per staff</h2><div class="tbl"><table id="ctab"></table></div></div></section>
  <section id="t-live" class="hide"><div class="card"><h2>Live locations</h2><div id="livenote" style="color:var(--mut);font-size:12px;margin-bottom:8px">Staff who are sharing their location with you appear here and update by themselves.</div><div class="tbl"><table id="livetab"></table></div></div>
   <div class="card hide" id="mapcard"><h2 id="maph">Map</h2><iframe id="mapf" title="Map" style="width:100%;height:300px;border:0;border-radius:10px" loading="lazy"></iframe><p><a id="mapg" href="#" target="_blank" rel="noopener">Open in Google Maps</a></p></div></section>
  <section id="t-rep" class="hide"><div class="card"><h2 id="reph">Reports</h2><div class="tbl"><table id="reptab"></table></div></div></section>
+ <section id="t-team" class="hide"><div class="card"><h2 id="tmh">My team</h2><p class="mut" id="tmsub"></p><div id="mtmsg"></div><div class="tbl"><table id="mtab"></table></div></div></section>
  <section id="t-adm" class="hide">
   <div class="card sa hide"><h2>GLICO BRANCHES</h2><label>Manage GLICO BRANCH</label><select id="ainst"></select>
    <label>New GLICO BRANCH name</label><input id="inn"><button id="inadd">Add GLICO BRANCH</button><div id="inmsg"></div><div class="tbl" style="margin-top:10px"><table id="intab"></table></div></div>
@@ -143,7 +144,7 @@ input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;accent-color:#e
   <div id="tlist"></div><button id="tsave">Save this team</button><div id="tmsg"></div></div>
  <div class="card"><h2>Move a whole team</h2><p class="mut">Use this when a supervisor leaves or changes role. All their staff move to the new supervisor.</p>
   <label>From supervisor</label><select id="mvA"></select><label>To supervisor</label><select id="mvB"></select><button id="mvgo" class="alt">Move all their staff</button><div id="mvmsg"></div></div>
- <div class="card"><h2>Supervisors under a Senior Supervisor</h2><p class="mut">Choose a Senior Supervisor and tick the supervisors who report to them. Their staff follow automatically.</p>
+ <div class="card"><h2>Supervisors under a Super Supervisor</h2><p class="mut">Choose a Super Supervisor and tick the supervisors who report to them. Their staff follow automatically.</p>
   <select id="tsuper"></select><div id="tslist" style="margin-top:8px"></div><button id="tssave">Save</button><div id="tsmsg"></div></div>
  <div class="card"><h2>Structure</h2><div id="tree"></div></div>
  <div class="card"><h2>Staff</h2><div class="tbl"><table id="stab"></table></div></div>
@@ -186,7 +187,7 @@ const day=d=>d.toISOString().slice(0,10);
 
 /* ---------- auth ---------- */
 let mode='login',regBusy=false,allInsts=[];
-const isSA=()=>!!me&&me.role==='superadmin',adm=()=>!!me&&['admin','superadmin'].includes(me.role),mi=()=>isSA()?($('ainst').value||null):me.instId,scope=c=>isSA()?c:c.where('instId','==',me.instId);
+const isLead=()=>!!me&&['supervisor','super'].includes(me.role),isSA=()=>!!me&&me.role==='superadmin',adm=()=>!!me&&['admin','superadmin'].includes(me.role),mi=()=>isSA()?($('ainst').value||null):me.instId,scope=c=>isSA()?c:c.where('instId','==',me.instId);
 async function loadInsts(){let L=[],sv='';try{L=(await db.collection('instPublic').where('active','==',true).get()).docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>x.name.localeCompare(y.name))}catch(e){}
  try{sv=localStorage.getItem('atds_inst')||''}catch(e){}const k=$('ri').value||sv;
  $('ri').innerHTML='<option value="">Select GLICO BRANCH</option>'+L.map(i=>`<option value="${i.id}">${esc(i.name)}</option>`).join('')+(mode==='login'?'<option value="@platform">Platform owner (no GLICO BRANCH)</option>':'');
@@ -222,17 +223,17 @@ async function boot(u){
  if(me.deviceId&&me.deviceId!==DEV){await auth.signOut();say('am','This account is registered to another phone. Ask an admin to reset your phone, then log in again.','bad');return}
  if(!me.deviceId){try{await db.collection('users').doc(u.uid).update({deviceId:DEV});me.deviceId=DEV}catch(e){}}
  $('auth').classList.add('hide');$('app').classList.remove('hide');$('lo').classList.remove('hide');
- document.querySelectorAll('.adm').forEach(e=>e.classList.toggle('hide',!adm()));document.querySelectorAll('.sa').forEach(e=>e.classList.toggle('hide',!isSA()));['me','fld'].forEach(t=>document.querySelectorAll('[data-t="'+t+'"],[data-go="'+t+'"]').forEach(e=>e.classList.toggle('hide',isSA())));
+ document.querySelectorAll('.adm').forEach(e=>e.classList.toggle('hide',!adm()));document.querySelectorAll('.tm').forEach(e=>e.classList.toggle('hide',!isLead()));document.querySelectorAll('.wk').forEach(e=>e.classList.toggle('hide',!(adm()||isLead())));document.querySelectorAll('.sa').forEach(e=>e.classList.toggle('hide',!isSA()));['me','fld'].forEach(t=>document.querySelectorAll('[data-t="'+t+'"],[data-go="'+t+'"]').forEach(e=>e.classList.toggle('hide',isSA())));
  document.querySelectorAll('.rep').forEach(e=>e.classList.toggle('hide',!['supervisor','super','admin','superadmin'].includes(me.role)));$('sendrep').classList.toggle('hide',me.role!=='supervisor');
  const canExp=['admin','supervisor','super','superadmin'].includes(me.role);$('rx').classList.toggle('hide',!canExp);$('rl').parentElement.style.gridTemplateColumns=canExp?'1fr 1fr':'1fr';
- if(adm()&&![...$('rv').options].some(o=>o.value==='abs'))$('rv').add(new Option('Absent staff','abs'));await loadLocs();if(!isSA())watch();today();fcount();$('hi').textContent='Welcome, '+(me.name||'');$('who').textContent=(me.instName?me.instName+' · ':'')+(s.exists?'Role: '+({staff:'Staff',supervisor:'Supervisor',super:'Senior supervisor',admin:'Admin',superadmin:'Super admin'}[me.role]||'none')+' · Phone: '+(me.deviceId?'registered':'not registered')+' · Locations: '+((me.locations||[]).length||'any'):'PROFILE NOT FOUND: register again or ask the admin')+' · v1.0';
+ if((adm()||isLead())&&![...$('rv').options].some(o=>o.value==='abs'))$('rv').add(new Option('Absent staff','abs'));await loadLocs();if(!isSA())watch();today();fcount();$('hi').textContent='Welcome, '+(me.name||'');$('who').textContent=(me.instName?me.instName+' · ':'')+(s.exists?'Role: '+({staff:'Staff',supervisor:'Supervisor',super:'Super supervisor',admin:'Admin',superadmin:'Super admin'}[me.role]||'none')+' · Phone: '+(me.deviceId?'registered':'not registered')+' · Locations: '+((me.locations||[]).length||'any'):'PROFILE NOT FOUND: register again or ask the admin')+' · v1.0';
 }
 
 /* ---------- tabs ---------- */
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
- ['home','me','fld','rec','live','rep','adm'].forEach(t=>$('t-'+t).classList.toggle('hide',t!==b.dataset.t));
- if(b.dataset.t==='adm')admin();if(b.dataset.t==='rep')loadReports();if(b.dataset.t==='live')startLive();else stopLive();if(b.dataset.t==='rec'&&!$('rtab').dataset.ran)$('rl').onclick()});
+ ['home','me','fld','rec','live','rep','team','adm'].forEach(t=>$('t-'+t).classList.toggle('hide',t!==b.dataset.t));
+ if(b.dataset.t==='adm')admin();if(b.dataset.t==='team')teamPanel();if(b.dataset.t==='rep')loadReports();if(b.dataset.t==='live')startLive();else stopLive();if(b.dataset.t==='rec'&&!$('rtab').dataset.ran)$('rl').onclick()});
 
 /* ---------- clock ---------- */
 setInterval(()=>{const n=now();$('clk').textContent=n.toLocaleTimeString('en-GB',{timeZone:'Africa/Accra',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});$('dt').textContent=n.toLocaleDateString('en-GB',{timeZone:'Africa/Accra',weekday:'long',day:'numeric',month:'long',year:'numeric'})},500);
@@ -368,7 +369,7 @@ function render(){
   csvD={head:['Name','Position','Type','Time','Location','Lat','Lng','Accuracy(m)'],rows:lf.map(r=>[r.name,r.position,r.type,fmt(r.at),r.locationName,r.lat,r.lng,r.accuracy])};
   $('rtab').innerHTML='<tr><th>Staff</th><th>Type</th><th>Time</th><th>Place</th></tr>'+(lf.map(r=>`<tr><td>${esc(r.name)}<br><small>${esc(r.position)}</small></td><td>${r.type}</td><td>${fmt(r.at)}${ph(r)}</td><td>${esc(r.locationName)}</td></tr>`).join('')||'<tr><td colspan=4>No records match.</td></tr>')}}
 $('rl').onclick=async()=>{const f=$('rf').value||day(now()),t=$('rt').value||f;$('rtab').dataset.ran=1;try{[last,lastM]=await Promise.all([q(f,t),qm(f,t)]);
- if($('rv').value==='abs'){const ii=isSA()?$('rinst').value:me.instId;if(!ii){lastU=[];$('rtab').innerHTML='<tr><td>Choose a GLICO BRANCH above first.</td></tr>';return}lastU=(await db.collection('users').where('instId','==',ii).get()).docs.map(d=>({uid:d.id,...d.data()})).filter(u=>['staff','supervisor','super'].includes(u.role))}
+ if($('rv').value==='abs'){const ii=isSA()?$('rinst').value:me.instId;if(!ii){lastU=[];$('rtab').innerHTML='<tr><td>Choose a GLICO BRANCH above first.</td></tr>';return}lastU=(isLead()?await teamUsers():(await db.collection('users').where('instId','==',ii).get()).docs.map(d=>({uid:d.id,...d.data()}))).filter(u=>['staff','supervisor','super'].includes(u.role))}
  if(isSA()&&$('rinst').value){const k=$('rinst').value;last=last.filter(x=>x.instId===k);lastM=lastM.filter(x=>x.instId===k)}render()}catch(e){$('rtab').innerHTML='<tr><td>Could not load records. Check your connection.</td></tr>'}};
 $('rv').onchange=()=>{if($('rv').value==='abs'&&!lastU.length)$('rl').onclick();else render()};$('rq').oninput=render;
 document.querySelectorAll('.chips button').forEach(c=>c.onclick=()=>{$('rt').value=day(now());$('rf').value=day(new Date(now()-(+c.dataset.d)*864e5));$('rl').onclick()});
@@ -447,6 +448,22 @@ $('mgo').onclick=async()=>{
   say('mgm',ok+' record(s) assigned to '+esc(I.name)+(bad?', '+bad+' skipped (missing or refused)':'')+'. Old users can now log in with this GLICO BRANCH selected.',bad?'':'good')
  }catch(e){say('mgm','Migration stopped. '+why(e),'bad')}
  $('mgo').disabled=false};
+const want=u=>u.role!=='staff'?'':/^super supervisor$/i.test((u.position||'').trim())?'super':/^supervisor$/i.test((u.position||'').trim())?'supervisor':'';
+
+/* ---------- team admin (Supervisors and Super Supervisors) ---------- */
+async function teamUsers(){
+ const base=db.collection('users').where('instId','==',me.instId),qs=[base.where('supervisorId','==',me.uid)];
+ if(me.role==='super')qs.push(base.where('superId','==',me.uid));
+ const o={};(await Promise.all(qs.map(x=>x.get()))).forEach(r=>r.docs.forEach(d=>{if(d.id!==me.uid&&d.data().active!==false)o[d.id]={uid:d.id,...d.data()}}));return Object.values(o)}
+async function teamPanel(){
+ $('mtmsg').innerHTML='';if(!isLead()||!me.instId)return;
+ $('tmh').textContent=me.role==='super'?'My team: Supervisors and their staff':'My team';
+ $('tmsub').textContent='Choose where each person may sign in (none ticked = any GLICO BRANCH location) and reset a phone when someone changes handset. Adding locations and changing roles stays with your GLICO BRANCH admin.';
+ let T;try{T=await teamUsers();await loadLocs(me.instId)}catch(e){return say('mtmsg','Could not load your team. '+why(e),'bad')}
+ T.sort((a,b)=>String(a.name).localeCompare(String(b.name)));const RL={staff:'Staff',supervisor:'Supervisor',super:'Super supervisor'};
+ $('mtab').innerHTML='<tr><th>Team member</th><th>Locations</th><th>Phone</th></tr>'+(T.map(u=>`<tr><td>${esc(u.name)}<br><small>${esc(u.position||'')} · ${RL[u.role]||esc(u.role)}</small></td><td><select multiple data-tl="${u.uid}" size="3">${locs.map(l=>`<option value="${l.id}"${(u.locations||[]).includes(l.id)?' selected':''}>${esc(l.name)}</option>`).join('')}</select></td><td>${u.deviceId?`<a href="#" data-tx="${u.uid}">Reset</a>`:'Not set'}</td></tr>`).join('')||'<tr><td colspan=3>Nobody reports to you yet. Ask your GLICO BRANCH admin to add staff to your team.</td></tr>');
+ $('mtab').querySelectorAll('[data-tl]').forEach(x=>x.onchange=async()=>{try{await db.collection('users').doc(x.dataset.tl).update({locations:[...x.selectedOptions].map(o=>o.value)});say('mtmsg','Locations saved.','good')}catch(e){say('mtmsg','Could not save. '+why(e),'bad')}});
+ $('mtab').querySelectorAll('[data-tx]').forEach(a=>a.onclick=async e=>{e.preventDefault();if(!confirm('Reset this person\'s phone? They can then log in from a new phone.'))return;try{await db.collection('users').doc(a.dataset.tx).update({deviceId:firebase.firestore.FieldValue.delete()});teamPanel()}catch(x){say('mtmsg','Could not reset. '+why(x),'bad')}})}
 async function admin(){
  if(isSA())await loadAllInsts();const i0=mi();
  if(!i0){['ltab','stab','tree','tlist','tslist','tsup','tsuper','mvA','mvB'].forEach(x=>$(x).innerHTML='');$('jc').textContent='';return}
@@ -455,7 +472,7 @@ async function admin(){
  $('ltab').querySelectorAll('[data-d]').forEach(a=>a.onclick=async e=>{e.preventDefault();if(confirm('Remove this location?')){await db.collection('locations').doc(a.dataset.d).update({active:false});await loadLocs(mi());admin()}});
  const s=await db.collection('users').where('instId','==',i0).get(),U={};s.docs.forEach(d=>{U[d.id]=d.data()});teamsUI(U);const opts=(role,cur)=>'<option value="">None</option>'+s.docs.filter(d=>d.data().role===role).map(d=>`<option value="${d.id}"${cur===d.id?' selected':''}>${esc(d.data().name)}</option>`).join('');
  $('stab').innerHTML='<tr><th>Staff</th><th>Role</th><th>Supervisor / reports to</th><th>Locations (none = all)</th><th>Phone</th><th></th></tr>'+s.docs.map(d=>{const u=d.data();return`<tr><td>${esc(u.name)}<br><small>${esc(u.position)}</small></td>
- <td><select data-r="${d.id}"><option${u.role==='staff'?' selected':''}>staff</option><option${u.role==='supervisor'?' selected':''}>supervisor</option><option value="super"${u.role==='super'?' selected':''}>senior supervisor</option><option${u.role==='admin'?' selected':''}>admin</option></select></td>
+ <td><select data-r="${d.id}"><option${u.role==='staff'?' selected':''}>staff</option><option${u.role==='supervisor'?' selected':''}>supervisor</option><option value="super"${u.role==='super'?' selected':''}>super supervisor</option><option${u.role==='admin'?' selected':''}>admin</option></select>${want(u)?`<br><a href="#" data-mk="${d.id}" data-role="${want(u)}">Approve as ${want(u)==='super'?'Super Supervisor':'Supervisor'}</a>`:''}</td>
  <td>${u.role==='staff'?`<select data-s="${d.id}">${opts('supervisor',u.supervisorId)}</select>`:u.role==='supervisor'?`<select data-s="${d.id}">${opts('super',u.supervisorId)}</select>`:'–'}</td>
  <td><select multiple data-l="${d.id}" size="3">${locs.map(l=>`<option value="${l.id}"${(u.locations||[]).includes(l.id)?' selected':''}>${esc(l.name)}</option>`).join('')}</select></td>
  <td>${u.deviceId?`<a href="#" data-x="${d.id}">Reset</a>`:'Not set'}</td><td>${(u.role!=='admin'||isSA())?`<a href="#" data-del="${d.id}">Delete</a>`:''}</td></tr>`}).join('');
@@ -470,6 +487,7 @@ async function admin(){
    Object.keys(U).forEach(k=>{const x=U[k];if(x.supervisorId===id)b.update(db.collection('users').doc(k),x.role==='staff'?{supervisorId:null,superId:null}:{supervisorId:null});else if(x.role==='staff'&&x.superId===id)b.update(db.collection('users').doc(k),{superId:null})});
    await b.commit();try{await db.collection('live').doc(id).delete()}catch(x){}admin()}
   catch(x){alert('Could not delete. '+why(x))}});
+ $('stab').querySelectorAll('[data-mk]').forEach(a=>a.onclick=async e=>{e.preventDefault();const u=U[a.dataset.mk],r=a.dataset.role;if(!confirm('Give '+u.name+' the '+(r==='super'?'Super Supervisor':'Supervisor')+' role? They will be able to see and manage their team.'))return;try{await db.collection('users').doc(a.dataset.mk).update({role:r});admin()}catch(x){alert('Could not update. '+why(x))}});
  $('stab').querySelectorAll('[data-r]').forEach(x=>x.onchange=()=>db.collection('users').doc(x.dataset.r).update({role:x.value}).then(()=>admin()));
  $('stab').querySelectorAll('[data-l]').forEach(x=>x.onchange=()=>db.collection('users').doc(x.dataset.l).update({locations:[...x.selectedOptions].map(o=>o.value)}))}
 document.addEventListener('click',async e=>{const a=e.target.closest&&e.target.closest('[data-p]');if(!a)return;e.preventDefault();
@@ -509,17 +527,17 @@ async function fcount(){try{const d=day(now()),all=await qm(day(new Date(now()-3
  $('flist').innerHTML='<tr><th>Time</th><th>Where</th><th>Note</th></tr>'+(all.map(x=>`<tr><td>${fmt(x.at)}${x.photoId?ph({id:x.photoId}):''}</td><td><a href="https://maps.google.com/?q=${x.lat},${x.lng}" target="_blank" rel="noopener">Map</a></td><td>${esc(x.note)}</td></tr>`).join('')||'<tr><td colspan=3>No field records yet.</td></tr>');homeStat()}catch(e){}}
 function homeStat(){$('ts1').textContent=st.out?'Signed in and out today':st.in?'Signed in. Sign out when you leave':'Not signed in yet';$('ts2').textContent=fToday?fToday+' field record(s) today':'Record where you are'}
 document.querySelectorAll('[data-go]').forEach(t=>{t.onclick=()=>document.querySelector('.tabs button[data-t="'+t.dataset.go+'"]').click()});
-/* ---------- reports: supervisor -> senior supervisor ---------- */
+/* ---------- reports: supervisor -> super supervisor ---------- */
 $('sendrep').onclick=async()=>{
- if(!me.supervisorId)return alert('An admin has not assigned your Senior Supervisor yet.');
+ if(!me.supervisorId)return alert('An admin has not assigned your Super Supervisor yet.');
  if(!last.length&&!lastM.length)return alert('Tap Show first to load the records you want to report.');
  const f=$('rf').value||day(now()),t=$('rt').value||f,mine=last.filter(r=>r.supervisorId===me.uid),mm=lastM.filter(r=>r.supervisorId===me.uid),cn=counts(summarise(mine,$('late').value)),fc={};
  mm.forEach(r=>{fc[r.uid]=(fc[r.uid]||0)+1});
  const staff=cn.map(o=>({name:o.name,position:o.position,days:o.d,late:o.l,mins:Math.round(o.m),field:fc[o.uid]||0}));
  Object.keys(fc).forEach(u=>{if(!cn.some(o=>o.uid===u)){const x=mm.find(r=>r.uid===u);staff.push({name:x.name,position:x.position,days:0,late:0,mins:0,field:fc[u]})}});
  if(!staff.length)return alert('There are no records from your staff in this period.');
- if(!confirm('Send this report for '+f+' to '+t+' to your Senior Supervisor?'))return;
- const note=(prompt('Add a short note for your Senior Supervisor (optional)')||'').slice(0,300);
+ if(!confirm('Send this report for '+f+' to '+t+' to your Super Supervisor?'))return;
+ const note=(prompt('Add a short note for your Super Supervisor (optional)')||'').slice(0,300);
  try{await db.collection('reports').add({instId:me.instId||null,fromUid:me.uid,fromName:me.name,toUid:me.supervisorId,from:f,to:t,lateAfter:$('late').value,staff,note,read:false,at:TS()});alert('Report sent.')}catch(e){alert('Could not send the report. Try again.')}};
 async function loadReports(){
  const c=db.collection('reports');let sn;
@@ -574,7 +592,7 @@ function teamsUI(U){
  const sups=ids('supervisor'),supers=ids('super'),staff=ids('staff'),nm=k=>k&&U[k]?U[k].name:'nobody';
  const keepA=$('tsup').value,keepB=$('tsuper').value;
  $('tsup').innerHTML='<option value="">Choose a supervisor…</option>'+sups.map(k=>`<option value="${k}">${esc(U[k].name)} (${staff.filter(x=>U[x].supervisorId===k).length} staff)</option>`).join('');
- $('tsuper').innerHTML='<option value="">Choose a Senior Supervisor…</option>'+supers.map(k=>`<option value="${k}">${esc(U[k].name)} (${sups.filter(x=>U[x].supervisorId===k).length} supervisors)</option>`).join('');
+ $('tsuper').innerHTML='<option value="">Choose a Super Supervisor…</option>'+supers.map(k=>`<option value="${k}">${esc(U[k].name)} (${sups.filter(x=>U[x].supervisorId===k).length} supervisors)</option>`).join('');
  if(keepA&&U[keepA])$('tsup').value=keepA;if(keepB&&U[keepB])$('tsuper').value=keepB;
  const pickT=()=>{selT=new Set(staff.filter(k=>U[k].supervisorId===$('tsup').value))};
  const pickS=()=>{selS=new Set(sups.filter(k=>U[k].supervisorId===$('tsuper').value))};
@@ -582,7 +600,7 @@ function teamsUI(U){
  const drawT=()=>{const X=$('tsup').value,q=($('tq').value||'').toLowerCase();
   $('tlist').innerHTML=!X?'<p class="mut">Choose a supervisor to see the staff list.</p>':(staff.filter(k=>(U[k].name+' '+U[k].position).toLowerCase().includes(q)).map(k=>`<label class="chk"><input type="checkbox" data-k="${k}"${selT.has(k)?' checked':''}><span>${esc(U[k].name)}<br><small class="mut">${esc(U[k].position)}${where(k,X)?' · '+where(k,X):''}</small></span></label>`).join('')||'<p class="mut">No staff found.</p>')};
  const drawS=()=>{const X=$('tsuper').value;
-  $('tslist').innerHTML=!X?'<p class="mut">Choose a Senior Supervisor to see the supervisors.</p>':(sups.map(k=>`<label class="chk"><input type="checkbox" data-k="${k}"${selS.has(k)?' checked':''}><span>${esc(U[k].name)}<br><small class="mut">${staff.filter(x=>U[x].supervisorId===k).length} staff${where(k,X)?' · '+where(k,X):''}</small></span></label>`).join('')||'<p class="mut">No supervisors yet. Set someone\'s role to supervisor first.</p>')};
+  $('tslist').innerHTML=!X?'<p class="mut">Choose a Super Supervisor to see the supervisors.</p>':(sups.map(k=>`<label class="chk"><input type="checkbox" data-k="${k}"${selS.has(k)?' checked':''}><span>${esc(U[k].name)}<br><small class="mut">${staff.filter(x=>U[x].supervisorId===k).length} staff${where(k,X)?' · '+where(k,X):''}</small></span></label>`).join('')||'<p class="mut">No supervisors yet. Set someone\'s role to supervisor first.</p>')};
  pickT();pickS();drawT();drawS();
  $('tsup').onchange=()=>{pickT();$('tmsg').innerHTML='';drawT()};$('tsuper').onchange=()=>{pickS();$('tsmsg').innerHTML='';drawS()};$('tq').oninput=drawT;
  $('tlist').onchange=e=>{const c=e.target;if(c.dataset&&c.dataset.k){c.checked?selT.add(c.dataset.k):selT.delete(c.dataset.k)}};
@@ -594,7 +612,7 @@ function teamsUI(U){
   staff.forEach(k=>{const u=U[k];if(selT.has(k)&&u.supervisorId!==X){ops.push([k,{supervisorId:X,superId:U[X].supervisorId||null}]);a++}else if(!selT.has(k)&&u.supervisorId===X){ops.push([k,{supervisorId:null,superId:null}]);r++}});
   if(!ops.length)return say('tmsg','No changes to save.','');
   try{await commitOps(ops);say('tmsg',a+' added, '+r+' removed. Only new records follow the change; old records stay with the earlier supervisor.','good');admin()}catch(e){say('tmsg','Could not save. '+why(e),'bad')}};
- $('tssave').onclick=async()=>{const Z=$('tsuper').value;if(!Z)return say('tsmsg','Choose a Senior Supervisor first.','bad');
+ $('tssave').onclick=async()=>{const Z=$('tsuper').value;if(!Z)return say('tsmsg','Choose a Super Supervisor first.','bad');
   const ops=[];let a=0,r=0;
   sups.forEach(k=>{const u=U[k],mine=staff.filter(x=>U[x].supervisorId===k);
    if(selS.has(k)&&u.supervisorId!==Z){ops.push([k,{supervisorId:Z}]);mine.forEach(x=>ops.push([x,{superId:Z}]));a++}
@@ -602,8 +620,8 @@ function teamsUI(U){
   if(!ops.length)return say('tsmsg','No changes to save.','');
   try{await commitOps(ops);say('tsmsg',a+' added, '+r+' removed.','good');admin()}catch(e){say('tsmsg','Could not save. '+why(e),'bad')}};
  const blk=sv=>{const st=staff.filter(k=>U[k].supervisorId===sv);return `<details style="margin-left:14px"><summary>${esc(U[sv].name)} · ${st.length} staff</summary><div class="mut" style="margin-left:14px">${st.map(k=>esc(U[k].name)).join(', ')||'No staff yet'}</div></details>`};
- const tree=supers.map(z=>{const m=sups.filter(x=>U[x].supervisorId===z);return `<details open><summary><b>${esc(U[z].name)}</b> · Senior Supervisor · ${m.length} supervisor(s)</summary>${m.map(blk).join('')||'<p class="mut" style="margin-left:14px">No supervisors yet.</p>'}</details>`});
- const loose=sups.filter(x=>!U[x].supervisorId);if(loose.length)tree.push(`<details open><summary><b>Supervisors with no Senior Supervisor</b> · ${loose.length}</summary>${loose.map(blk).join('')}</details>`);
+ const tree=supers.map(z=>{const m=sups.filter(x=>U[x].supervisorId===z);return `<details open><summary><b>${esc(U[z].name)}</b> · Super Supervisor · ${m.length} supervisor(s)</summary>${m.map(blk).join('')||'<p class="mut" style="margin-left:14px">No supervisors yet.</p>'}</details>`});
+ const loose=sups.filter(x=>!U[x].supervisorId);if(loose.length)tree.push(`<details open><summary><b>Supervisors with no Super Supervisor</b> · ${loose.length}</summary>${loose.map(blk).join('')}</details>`);
  const un=staff.filter(k=>!U[k].supervisorId);
  tree.push(un.length?`<p style="color:#13aef0">${un.length} staff have no supervisor, so only they and admins can see their records: ${un.map(k=>esc(U[k].name)).join(', ')}</p>`:'<p style="color:#5fd08a">Every staff member has a supervisor.</p>');
 
