@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>GLICO Staff Portal</title>
+<script>window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__dip=e;window.dispatchEvent(new Event("dipready"))});</script>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#113184">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="GLICO">
@@ -59,6 +60,7 @@ input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;accent-color:#e
 </style></head><body>
 <header><div><b>GLICO</b><small>Attendance &amp; Field · v1.0</small></div><div class="hr"><button id="lo" class="alt hide" style="width:auto;margin:0;padding:6px 12px;color:#fff;border-color:#ffffff55">Log out</button><img class="logo" src="logo.png" alt="GLICO logo"></div></header>
 <div id="cam" class="modal hide" style="justify-content:flex-start;overflow:auto;padding-top:calc(16px + env(safe-area-inset-top,0px))"><div style="font-weight:600">Take a selfie to continue</div><div id="cmsg" class="hide" style="max-width:360px;font-size:14px"></div><label id="cfb" class="fbtn hide" style="max-width:360px;width:100%">Open phone camera<input id="cfile" type="file" accept="image/*" capture="user" hidden></label><video id="vid" autoplay playsinline webkit-playsinline muted style="width:100%;max-width:360px;max-height:52vh;object-fit:contain;border-radius:14px;background:#000;transform:scaleX(-1)"></video><button id="cf" class="alt hide" style="max-width:360px">Switch camera (front / back)</button><div class="row"><button id="cc" class="alt">Cancel</button><button id="cs">Capture</button></div></div>
+<div id="instm" class="modal hide"><div id="instb" style="width:100%;max-width:420px;text-align:left"></div><button id="instc" style="max-width:360px">Close</button></div>
 <div id="pv" class="modal hide"><div id="pvm"></div><img id="pvi" alt="Selfie" style="max-width:100%;max-height:65vh;border-radius:12px"><button id="pvc" style="max-width:360px">Close</button></div>
 <div id="rmod" class="modal hide" style="justify-content:flex-start;overflow:auto"><div id="rmb" style="width:100%;max-width:520px;text-align:left"></div><button id="rmc" style="max-width:360px">Close</button></div>
 <main>
@@ -69,12 +71,14 @@ input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;accent-color:#e
  <div id="instw"><label>GLICO BRANCH</label><select id="ri"></select></div><div id="setf" class="hide"><label>Full name</label><input id="sn2"><label>Setup key</label><input id="sk" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off"></div><div id="regf" class="hide"><label>GLICO BRANCH code</label><input id="rj" autocapitalize="characters" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="Ask your GLICO BRANCH admin"><label>Full name</label><input id="rn"><label>Position</label><select id="rp"><option value="">Select position</option><option>Field Marketer</option><option>Supervisor</option><option>Super Supervisor</option></select><p class="mut" style="margin:6px 0 0">Supervisor and Super Supervisor accounts get team access once your GLICO BRANCH admin approves them.</p></div>
  <label>Username</label><input id="un" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" enterkeyhint="go">
  <label>Password</label><div class="pwf"><input id="pw" type="password" autocomplete="current-password"><button type="button" class="eye" id="eye" aria-label="Show password">👁</button></div>
- <button id="go">Log in</button><button id="sw" class="alt">Create an account</button><div id="am"></div><p class="mut" style="text-align:center;margin:10px 0 0"><a href="#" id="su">Platform owner setup</a></p>
+ <button id="go">Log in</button><button id="sw" class="alt">Create an account</button><div id="am"></div><button id="inst1" type="button" class="alt instbtn hide">Install the app</button>
+ <p class="mut" style="text-align:center;margin:10px 0 0"><a href="#" id="su">Platform owner setup</a></p>
 </section>
 <!-- APP -->
 <div id="app" class="hide">
  <div class="tabs"><button data-t="home" class="on">Home</button><button data-t="me">Attendance</button><button data-t="fld">Field</button><button data-t="rec">Records</button><button data-t="live" class="rep hide">Live</button><button data-t="rep" class="rep hide">Reports</button><button data-t="team" class="tm hide">My Team</button><button data-t="adm" class="adm hide">Admin</button></div>
- <section id="t-home"><div class="card"><h2 id="hi">Welcome</h2><div id="who" style="font-size:12px;color:var(--mut);margin:-4px 0 10px"></div><div class="tiles">
+ <section id="t-home"><div class="card instbtn hide"><div style="display:flex;gap:12px;align-items:center;justify-content:space-between"><div style="font-size:13px">Install GLICO on this device for faster, full-screen access.</div><button id="inst2" type="button" style="width:auto;margin:0;padding:8px 16px;flex:none">Install</button></div></div>
+ <div class="card"><h2 id="hi">Welcome</h2><div id="who" style="font-size:12px;color:var(--mut);margin:-4px 0 10px"></div><div class="tiles">
   <button class="tile" data-go="me"><b>Attendance</b><span id="ts1">Sign in and out</span></button>
   <button class="tile" data-go="fld"><b>Field record</b><span id="ts2">Record where you are</span></button>
   <button class="tile" data-go="rec"><b>Records</b><span>Summary, search, selfies</span></button>
@@ -633,5 +637,19 @@ function teamsUI(U){
   if(!confirm('Move all '+k.length+' staff from '+U[A].name+' to '+U[B].name+'?'))return;
   try{await commitOps(k.map(x=>[x,{supervisorId:B,superId:U[B].supervisorId||null}]));say('mvmsg',k.length+' staff moved from '+U[A].name+' to '+U[B].name+'. Only new records follow the change; old records stay with the earlier supervisor.','good');admin()}catch(e){say('mvmsg','Could not save. '+why(e),'bad')}};
  $('tree').innerHTML=tree.join('')}
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+
+/* ---------- install the app ---------- */
+let dip=window.__dip||null;
+const instShow=()=>document.querySelectorAll('.instbtn').forEach(b=>b.classList.toggle('hide',!!STANDALONE));
+window.addEventListener('dipready',()=>{dip=window.__dip});
+window.addEventListener('appinstalled',()=>{dip=null;window.__dip=null;document.querySelectorAll('.instbtn').forEach(b=>b.classList.add('hide'));$('instm').classList.add('hide')});
+function instHelp(){
+ const A=/Android/i.test(navigator.userAgent);let h;
+ if(IOS)h='<h2>Install on iPhone or iPad</h2><ol style="padding-left:20px;margin:6px 0"><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button (square with an arrow).</li><li>Scroll and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Open <b>GLICO</b> from your Home Screen and log in there.</li></ol>';
+ else if(A)h='<h2>Install on Android</h2><ol style="padding-left:20px;margin:6px 0"><li>Open this page in <b>Chrome</b>.</li><li>Tap the menu <b>⋮</b> at the top right.</li><li>Tap <b>Install app</b> (or <b>Add to Home screen</b>), then <b>Install</b>.</li><li>Open <b>GLICO</b> from your home screen.</li></ol>';
+ else h='<h2>Install on a computer</h2><ol style="padding-left:20px;margin:6px 0"><li>In <b>Chrome</b> or <b>Edge</b>, click the install icon at the right of the address bar, or open the menu and choose <b>Install GLICO</b>.</li><li>In Safari on Mac: <b>File → Add to Dock</b>.</li></ol>';
+ $('instb').innerHTML='<div class="card" style="color:var(--txt);margin:0">'+h+'</div>';$('instm').classList.remove('hide')}
+async function doInstall(){if(dip){const p=dip;dip=null;window.__dip=null;try{p.prompt();await p.userChoice}catch(e){}}else instHelp()}
+['inst1','inst2'].forEach(i=>{$(i).onclick=doInstall});$('instc').onclick=()=>$('instm').classList.add('hide');instShow();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 </script></body></html>
